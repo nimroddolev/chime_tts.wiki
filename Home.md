@@ -4,8 +4,7 @@
 
 - [What is Chime TTS?](What-is-Chime-TTS?)
 - [Features](Features)
-- [Quick Start](https://github.com/nimroddolev/chime_tts/wiki/Home/_edit#quick-start)
-- [Quick Start](Quick-Start)
+- [Quick Start](https://github.com/nimroddolev/chime_tts/wiki/Home/#quick-start)
 - [Services](Services)
 - [Support and Discussion](Support-and-Discussion)
 
