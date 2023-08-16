@@ -16,9 +16,9 @@
 <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-light.png">
 <img alt="Latency is introduced between the notification chime and the TTS audio" src="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-dark.png">
 
-Home Assistant allows audio files and Text-To-Speech (TTS) audio messages to be played on speakers around your home. While TTS messages are a great way to provide updates based on real-time events, the audience often misses the start of the message - only realizing part way through it that it started playing.
+Home Assistant allows audio files and Text-To-Speech (TTS) audio messages to be played on speakers around your home. While a TTS messages are a great way to provide real-time updates, often the start of the message is missed, and by the time we realize the message can't fully be heard.
 
-Adding a notification chime before the TTS audio solves this problem, in theory, but in practice it introduces delay between the two snippets of audio, caused by latency from both network requests to the cloud TTS platform, and audio processing & networking delays before playback begins on the speakers.
+Adding a notification chime before the TTS audio solves this problem, in theory, but in practice it introduces a delay between the two snippets of audio, caused by latency from both network requests to the cloud TTS platform, and audio processing & networking delays before playback begins on the speakers.
 
 ### The Solution:
 
