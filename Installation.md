@@ -9,7 +9,7 @@ The easiest way to install Chime TTS is though [HACS (the Home Assistant Communi
 1. If you don't have HACS installed yet, follow the [official installation guide](https://hacs.xyz/docs/installation/manual). 
 
 2. Add the Chime TTS repository to HACS by clicking here:
-<a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=nimroddolev&repository=chime_tts&category=integration" title="Chime TTS HACS repository"><img loading="lazy" src="https://my.home-assistant.io/badges/hacs_repository.svg"></a>
+<a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=nimroddolev&repository=chime_tts&category=integration" title="Chime TTS HACS repository" target="_blank"><img loading="lazy" src="https://my.home-assistant.io/badges/hacs_repository.svg"></a>
 
 3. Click `ADD`:
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/installation/add_custom_repository-dark.png">
