@@ -6,6 +6,26 @@ The `chime_tts.say` service can play to multiple `media_player` targets and supp
 
 These tables lists all available parameters and examples for how to use them are included below.
 
+
+### Standard Parameters
+#### `message` string
+#### `tts_platform` string
+#### `chime_path` string
+#### `end_chime_path` string
+#### `delay` integer
+#### `final_delay` integer
+#### `tts_playback_speed` integer
+#### `volume_level` float
+#### `join_players` boolean
+#### `cache` boolean
+#### `announce` boolean
+### Additional parameters (not supported by all TTS platforms)
+#### `language` string
+#### `tld` string
+#### `gender` string
+
+---
+
 ### Standard Parameters
 
 #### `message`
@@ -99,33 +119,41 @@ These tables lists all available parameters and examples for how to use them are
 | **Example:**     | `true`                                                                        |
 | **Default:**     | `false`                                                                       |
 
+---
+
 ### Additional parameters (not supported by all TTS platforms)
-| Name     | Parameter  | Required? | Description                | Supported TTS Platforms                                                                                                                       | Default |
-| -------- | ---------- | --------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Language<sup>*</sup> | `language` |           | The speech language to use | [Google Translate](https://www.home-assistant.io/integrations/google_translate/), [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/) | None    |
-| TLD      | `tld`      |           | The dialect domain         | [Google Translate](https://www.home-assistant.io/integrations/google_translate/)                                                              | None    |
-| Gender   | `gender`   |           | Use a male or female voice | [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/)                                                                                   | None    |
 
-<sup>*</sup>You can use the `language` parameter to set [IBM Watson TTS](https://www.home-assistant.io/integrations/watson_tts/)'s `voice` value.
+#### `language`
 
-### `message` string
+| **Description:** | The language to use for the TTS audio. This parameter is only supported by [Google Translate](https://www.home-assistant.io/integrations/google_translate/) and<br>[Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/). This parameter should also be used to set [IBM Watson TTS](https://www.home-assistant.io/integrations/watson_tts/)'s `voice` value. |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Required:**    | No                                                                            |
+| **Example:**     | `en`                                                                          |
+| **Default:**     | None                                                                          |
 
-### `tts_platform` string
-### `chime_path` string
-- You can use any of the in-built audio files shipped with Chime TTS, located in the [`custom_components/chime_tts/mp3s`](https://github.com/nimroddolev/chime_tts/tree/main/custom_components/chime_tts/mp3s) folder.
-### `end_chime_path` string
-### `delay` integer
-### `final_delay` integer
-### `tts_playback_speed` integer
-### `volume_level` float
-### `join_players` boolean
-### `cache` boolean
-### `announce` boolean
-### `language` string
-### `tld` string
-### `gender` string
+#### `tld`
 
-## Basic
+| **Description:**     | The domain region to use for a specific dialect/accent. Refer to the documentation for [Google Translate](https://www.home-assistant.io/integrations/google_translate/) |
+| -------------------- | ------------------------------------------------------------------------------|
+| **Required:**        | No                                                                            |
+| **Example:**         | `com.au`                                                                      |
+| **Default:**         | None                                                                          |
+| **Possible Values:** | `com`<br>`co.uk`<br>`com.au`<br>`ca`<br>`co.in`<br>`ie`<br>`co.za`<br>`fr`<br>`com.br`<br>`pt`<br>`es` |
+
+#### `gender`
+
+| **Description:**     | Use a male or female voice | [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/). |
+| -------------------- | ------------------------------------------------------------------------------------------|
+| **Required:**        | No                                                                                        |
+| **Example:**         | `female`                                                                                  |
+| **Default:**         | None                                                                                      |
+| **Possible Values:** | `male`<br>`female`                                                                        |
+
+---
+
+## Examples
+
+### Basic
 In the simplest use case you should include your `media_player` entity targets and in the data, your TTS `message`, `tts_platform` and chime audio (`chime_path` and/or `end_chime_path`):
 
 ```
