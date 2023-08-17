@@ -46,12 +46,16 @@ Chime TTS offers various features that enhance TTS audio playback experience:
 - **Caching:** Cache audio for faster playback.
 - **Speaker Groups:** Group speakers for simultaneous playback.
 
+***
+
 ## Quick Start
 
 Learn how to get started with Chime TTS quickly:
 
 - [Installation](Installation): Install Chime TTS via HACS or manually.
 - [Add the Integration](https://github.com/nimroddolev/chime_tts/wiki/Installation#2-add-the-chime-tts-integration): Set up Chime TTS in Home Assistant.
+
+***
 
 ## How Do I Use It?
 
@@ -60,9 +64,13 @@ Chime TTS adds two new services to your Home Assistant instance: `chime_tts.say`
 - [chime_tts.say](chime_tts.say): Play audio and TTS messages with various settings.
 - [chime_tts.clear_cache](chime_tts.clear_cache): Clear generated audio cache.
 
+***
+
 ## Support and Discussion
 
 For questions, suggestions, and community discussion about Chime TTS, visit our [Community Forum](https://community.home-assistant.io/t/chime-tts-play-audio-before-after-tts-audio-lag-free/578430).
+
+***
 
 ## Show Your Support
 
