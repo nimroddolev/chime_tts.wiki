@@ -1,6 +1,5 @@
 # Chime TTS Wiki
 ![Chime TTS](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/icon.png)
-## Table of Contents
 
 - [What is Chime TTS?](#what-is-chime-tts)
 - [Features](#features)
@@ -50,10 +49,10 @@ Chime TTS offers various features that enhance TTS audio playback experience:
 
 ## Quick Start
 
-Learn how to get started with Chime TTS quickly:
+Follow these easy steps to get started with Chime TTS:
 
-- [Installation](Installation): Install Chime TTS via HACS or manually.
-- [Add the Integration](https://github.com/nimroddolev/chime_tts/wiki/Installation#2-add-the-chime-tts-integration): Set up Chime TTS in Home Assistant.
+1. [Installation](Installation) - Quickly install Chime TTS via HACS or manually.
+2. [Add the Integration](https://github.com/nimroddolev/chime_tts/wiki/Installation#2-add-the-chime-tts-integration) - Add Chime TTS to your Home Assistant instance.
 
 ***
 
