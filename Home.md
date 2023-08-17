@@ -1,4 +1,4 @@
-# Chime TTS Documentation
+# Chime TTS Wiki
 ![Chime TTS](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/icon.png)
 ## Table of Contents
 
