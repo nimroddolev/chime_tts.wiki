@@ -1,8 +1,132 @@
 # `chime_tts.say` Service
 
-The `chime_tts.say` service can play to multiple `media_player` targets and supports the following a number of features.
+The `chime_tts.say` service can play to multiple `media_player` targets and supports a number of features.
 
-The simplest use case includes the `tts_platform`, `message` and chime before (`chime_path`) or after (`end_chime_path`) the TTS messahe:
+## Parameters
+
+These tables lists all available parameters and examples for how to use them are included below.
+
+### Standard Parameters
+
+#### `message`
+
+| **Description:** | The text to be converted into TTS audio. |
+| ---------------- | ---------------------------------------- |
+| **Required:**    | Yes                                      |
+| **Example:**     | `The washing's done!`                    |
+| **Default:**     | None                                     |
+
+#### `tts_platform`
+
+| **Description:**     | TTS platform to be used to create TTS audio. |
+| -------------------- | -------------------------------------------- |
+| **Required:**        | Yes                                          |
+| **Example:**         | `amazon_polly`                               |
+| **Default:**         | None                                         |
+| **Possible Values:** | `amazon_polly`<br>`baidu`<br>`google_cloud`<br>`google_translate`<br>`watson_tts`<br>`marytts`<br>`microsoft`<br>`cloud_say`<br>`picotts`<br>`tts.piper`<br>`voicerss`<br>`yandextts` |
+
+#### `chime_path`
+
+| **Description:**     | The file path for the audio to insert **before** the TTS audio |
+| -------------------- | -------------------------------------------------------------- |
+| **Required:**        | No                                                             |
+| **Example 1:**       | One of the Chime TTS presets:<br>`custom_components/chime_tts/mp3s/bells.mp3`<br>`custom_components/chime_tts/mp3s/bells_2.mp3`<br>`custom_components/chime_tts/mp3s/bright.mp3`<br>`custom_components/chime_tts/mp3s/chirp.mp3`<br>`custom_components/chime_tts/mp3s/choir.mp3`<br>`custom_components/chime_tts/mp3s/chord.mp3`<br>`custom_components/chime_tts/mp3s/classical.mp3`<br>`custom_components/chime_tts/mp3s/ding_dong.mp3`<br>`custom_components/chime_tts/mp3s/drumroll.mp3`<br>`custom_components/chime_tts/mp3s/error.mp3`<br>`custom_components/chime_tts/mp3s/glockenspiel.mp3`<br>`custom_components/chime_tts/mp3s/hail.mp3`<br>`custom_components/chime_tts/mp3s/marimba.mp3`<br>`custom_components/chime_tts/mp3s/mario_coin.mp3`<br>`custom_components/chime_tts/mp3s/tada.mp3`<br>`custom_components/chime_tts/mp3s/twenty_four.mp3` |
+| **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
+| **Default:**         | None                                                           |
+
+#### `end_chime_path`
+
+| **Description:**     | The file path for the audio to insert **after** the TTS audio |
+| -------------------- | -------------------------------------------------------------- |
+| **Required:**        | No                                                             |
+| **Example 1:**       | One of the Chime TTS presets:<br>`custom_components/chime_tts/mp3s/bells.mp3`<br>`custom_components/chime_tts/mp3s/bells_2.mp3`<br>`custom_components/chime_tts/mp3s/bright.mp3`<br>`custom_components/chime_tts/mp3s/chirp.mp3`<br>`custom_components/chime_tts/mp3s/choir.mp3`<br>`custom_components/chime_tts/mp3s/chord.mp3`<br>`custom_components/chime_tts/mp3s/classical.mp3`<br>`custom_components/chime_tts/mp3s/ding_dong.mp3`<br>`custom_components/chime_tts/mp3s/drumroll.mp3`<br>`custom_components/chime_tts/mp3s/error.mp3`<br>`custom_components/chime_tts/mp3s/glockenspiel.mp3`<br>`custom_components/chime_tts/mp3s/hail.mp3`<br>`custom_components/chime_tts/mp3s/marimba.mp3`<br>`custom_components/chime_tts/mp3s/mario_coin.mp3`<br>`custom_components/chime_tts/mp3s/tada.mp3`<br>`custom_components/chime_tts/mp3s/twenty_four.mp3` |
+| **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
+| **Default:**         | None                                                           |
+
+#### `delay`
+
+| **Description:** | The delay (in milliseconds) to insert between the chime audio and the TTS audio |
+| ---------------- | ------------------------------------------------------------------------------- |
+| **Required:**    | No                                                                              |
+| **Example:**     | `200`                                                                           |
+| **Default:**     | `450`                                                                           |
+
+#### `final_delay`
+
+| **Description:** | The delay (in milliseconds) to insert after the chime audio and the TTS audio |
+| ---------------- | ----------------------------------------------------------------------------- |
+| **Required:**    | No                                                                            |
+| **Example:**     | `200`                                                                         |
+| **Default:**     | `0`                                                                           |
+
+#### `tts_playback_speed`
+
+| **Description:** | The playback speed for the TTS audio, between from 100% - 200% |
+| ---------------- | ---------------------------------------------------------------|
+| **Required:**    | No                                                             |
+| **Example:**     | `120`                                                          |
+| **Default:**     | `100`                                                          |
+
+#### `volume_level`
+
+| **Description:** | The volume level (between 0.0 - 1.0) to play the audio.<br>The original volume is restored after playback. |
+| ---------------- | -----------------------------------------------------------------------------------------------------------|
+| **Required:**    | No                                                                                                         |
+| **Example:**     | `0.75`                                                                                                     |
+| **Default:**     | `1.0`                                                                                                      |
+
+#### `join_players`
+
+| **Description:** | Play the audio simultaneously on multiple media_players (that support speaker groups). |
+| ---------------- | ---------------------------------------------------------------------------------------|
+| **Required:**    | No                                                                                     |
+| **Example:**     | `true`                                                                                 |
+| **Default:**     | `false`                                                                                |
+
+#### `cache`
+
+| **Description:** | Save generated audio to the cache for reuse in future service calls. |
+| ---------------- | ---------------------------------------------------------------------|
+| **Required:**    | No                                                                   |
+| **Example:**     | `true`                                                               |
+| **Default:**     | `false`                                                              |
+
+#### `announce`
+
+| **Description:** | Current media paused the announcement and then resumed (on supported devices) |
+| ---------------- | ------------------------------------------------------------------------------|
+| **Required:**    | No                                                                            |
+| **Example:**     | `true`                                                                        |
+| **Default:**     | `false`                                                                       |
+
+### Additional parameters (not supported by all TTS platforms)
+| Name     | Parameter  | Required? | Description                | Supported TTS Platforms                                                                                                                       | Default |
+| -------- | ---------- | --------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Language<sup>*</sup> | `language` |           | The speech language to use | [Google Translate](https://www.home-assistant.io/integrations/google_translate/), [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/) | None    |
+| TLD      | `tld`      |           | The dialect domain         | [Google Translate](https://www.home-assistant.io/integrations/google_translate/)                                                              | None    |
+| Gender   | `gender`   |           | Use a male or female voice | [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/)                                                                                   | None    |
+
+<sup>*</sup>You can use the `language` parameter to set [IBM Watson TTS](https://www.home-assistant.io/integrations/watson_tts/)'s `voice` value.
+
+### `message` string
+
+### `tts_platform` string
+### `chime_path` string
+- You can use any of the in-built audio files shipped with Chime TTS, located in the [`custom_components/chime_tts/mp3s`](https://github.com/nimroddolev/chime_tts/tree/main/custom_components/chime_tts/mp3s) folder.
+### `end_chime_path` string
+### `delay` integer
+### `final_delay` integer
+### `tts_playback_speed` integer
+### `volume_level` float
+### `join_players` boolean
+### `cache` boolean
+### `announce` boolean
+### `language` string
+### `tld` string
+### `gender` string
+
+## Basic
+In the simplest use case you should include your `media_player` entity targets and in the data, your TTS `message`, `tts_platform` and chime audio (`chime_path` and/or `end_chime_path`):
 
 ```
 service: chime_tts.say
@@ -14,32 +138,6 @@ data:
   tts_platform: google_translate
   chime_path: custom_components/chime_tts/mp3s/bright.mp3
 ```
-
-## `chime_path'
-You can use any of the in-built audio files shipped with Chime TTS, located in the [`custom_components/chime_tts/mp3s`](https://github.com/nimroddolev/chime_tts/tree/main/custom_components/chime_tts/mp3s) folder.
-
-
-
-| Name                   | YAML Key             | Required? | Description                                                                                                                                                          | Default |
-| ---------------------- | -------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Chime Path             | `chime_path`         |           | Either an audio preset or a local audio file path to be played **before** the TTS message.                                                                           | None    |
-| End Chime Path         | `end_chime_path`     |           | Either an audio preset or a local audio file path to be played **after** the TTS message.                                                                            | None    |
-| Delay                  | `delay`              |           | Delay (ms) between chime audio and the TTS message.                                                                                                                  | 450ms   |
-| Final Delay            | `final_delay`        |           | Final delay (ms) added after playback (useful for queued calls).                                                                                                                   | 0ms   |
-| Message                | `message`            | Required  | The text to be converted into TTS audio.                                                                                                                             | None    |
-| TTS Platform           | `tts_platform`       | Required  | TTS platform to be used to create TTS audio. **Note:** the [TTS platforms](https://www.home-assistant.io/integrations/#text-to-speech) must be installed separately. | None    |
-| TTS Playback Speed     | `tts_playback_speed` |           | The desired playback speed for the TTS audio, anywhere from 100% - 200%.                                                                                             | 100     |
-| Volume Level           | `volume_level`       |           | The volume level (between 0.0 - 1.0) to play the audio. The original value will be restored after playback.                                                          | 1.0     |
-| Join Players           | `join_players`       |           | Play the audio simultaneously on media_players (that support speaker groups).                                                                          | False   |
-| Cache                  | `cache`              |           | Save generated audio to the cache for reuse in future service calls.                                                                                                 | False   |
-| Announce               | `announce`           |           | Stops current media during the announcement and then resume (on supported devices).                                                                                                | False   |
-
-#### Additional parameters (not supported by all TTS platforms)
-| Name     | Parameter  | Required? | Description                | Supported TTS Platforms                                                                                                                       | Default |
-| -------- | ---------- | --------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Language | `language` |           | The speech language to use | [Google Translate](https://www.home-assistant.io/integrations/google_translate/), [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/) | None    |
-| TLD      | `tld`      |           | The dialect domain         | [Google Translate](https://www.home-assistant.io/integrations/google_translate/)                                                              | None    |
-| Gender   | `gender`   |           | Use a male or female voice | [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/)                                                                                   | None    |
 
 
 ### Example
