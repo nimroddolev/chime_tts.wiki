@@ -6,7 +6,7 @@
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [How Do I Use It?](#how-do-i-use-it)
-- [Support and Discussion](Support-and-Discussion)
+- [Support and Discussion](#support-and-discussion)
 
 ---
 
