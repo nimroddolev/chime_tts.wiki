@@ -1,12 +1,14 @@
 # Chime TTS Documentation
-
+![Chime TTS](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/icon.png)
 ## Table of Contents
 
-- [What is Chime TTS?](What-is-Chime-TTS?)
+- [What is Chime TTS?](#what-is-chime-tts)
 - [Features](Features)
-- [Quick Start](https://github.com/nimroddolev/chime_tts/wiki/Home/#quick-start)
-- [Services](Services)
+- [Quick Start](#quick-start)
+- [How Do I Use It?](#how-do-i-use-it)
 - [Support and Discussion](Support-and-Discussion)
+
+---
 
 ## What is Chime TTS?
 
@@ -16,9 +18,9 @@
 <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-light.png">
 <img alt="Latency is introduced between the notification chime and the TTS audio" src="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-dark.png">
 
-Home Assistant allows audio files and Text-To-Speech (TTS) audio messages to be played on speakers around your home. While a TTS messages are a great way to provide real-time updates, often the start of the message is missed, and by the time we realize the message can't fully be heard.
+Home Assistant allows audio files and Text-To-Speech (TTS) audio messages to be played on speakers around your home. While TTS messages are a great way to provide real-time updates, by the time you realize a message is playing, you've missed the start of the message.
 
-Adding a notification chime before the TTS audio solves this problem, in theory, but in practice it introduces a delay between the two snippets of audio, caused by latency from both network requests to the cloud TTS platform, and audio processing & networking delays before playback begins on the speakers.
+It makes sense to add a notification chime before the TTS audio, but in practice this introduces a delay between the two, caused by latency from network requests to the cloud TTS platform and latency from audio processing & networking before playback begins on the speakers.
 
 ### The Solution:
 
@@ -30,7 +32,7 @@ Chime TTS is a custom Home Assistant integration that solves this issue by stitc
 
 ***
 
-## Features
+##  Features
 
 Chime TTS offers various features that enhance TTS audio playback experience:
 
@@ -51,9 +53,9 @@ Learn how to get started with Chime TTS quickly:
 - [Installation](Installation): Install Chime TTS via HACS or manually.
 - [Add the Integration](https://github.com/nimroddolev/chime_tts/wiki/Installation#2-add-the-chime-tts-integration): Set up Chime TTS in Home Assistant.
 
-## Services
+## How Do I Use It?
 
-Discover the available services and their parameters:
+Chime TTS adds two new services to your Home Assistant instance: `chime_tts.say` and `chime_tts.clear_cache`. Discover how you can use these services and the features they offer:
 
 - [chime_tts.say](chime_tts.say): Play audio and TTS messages with various settings.
 - [chime_tts.clear_cache](chime_tts.clear_cache): Clear generated audio cache.
