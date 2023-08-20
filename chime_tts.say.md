@@ -50,7 +50,7 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
 | **Required:**        | Yes                                          |
 | **Example:**         | `amazon_polly`                               |
 | **Default:**         | None                                         |
-| **Possible Values:** | `amazon_polly`<br>`baidu`<br>`google_cloud`<br>`google_translate`<br>`watson_tts`<br>`marytts`<br>`microsoft`<br>`cloud_say`<br>`picotts`<br>`tts.piper`<br>`voicerss`<br>`yandextts` |
+| **Possible Values:** | `amazon_polly`<br>`baidu`<br>`google_cloud`<br>`google_translate`<br>`watson_tts`<br>`marytts`<br>`microsoft`<br>`cloud` (Nabu Casa Cloud TTS<br>`picotts`<br>`tts.piper`<br>`voicerss`<br>`yandextts` |
 
 #### `chime_path`
 
