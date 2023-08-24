@@ -278,7 +278,7 @@ target:
 service: chime_tts.say
 data:
   chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
   message: The washing's done!
   tts_platform: google_translate
   tts_playback_speed: 120
