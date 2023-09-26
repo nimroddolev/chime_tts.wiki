@@ -149,12 +149,13 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
 
 #### `gender`
 
-| **Description:**     | Use a male or female voice | [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/). |
-| -------------------- | ------------------------------------------------------------------------------------------|
-| **Required:**        | No                                                                                        |
-| **Example:**         | `female`                                                                                  |
-| **Default:**         | None                                                                                      |
-| **Possible Values:** | `male`<br>`female`                                                                        |
+| **Description:**     | Use a male or female voice [Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/). |
+| -------------------- | ----------------------------------------------------------------------------------------|
+| **Required:**        | No                                                                                      |
+| **Example:**         | `female`                                                                                |
+| **Default:**         | None                                                                                    |
+| **Possible Values:** | `male`<br>`female`                                                                      |
+
 
 ---
 
