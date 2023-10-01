@@ -1,7 +1,8 @@
 # Chime TTS Wiki
-![Chime TTS](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/icon.png)
 
 Chime TTS is a Home Assistant integration that eliminates the audio lag between playing a chime/notification sound effect before a TTS audio notification.
+
+![Chime TTS](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/icon.png)
 
 - [What is Chime TTS?](#what-is-chime-tts)
 - [Features](#features)
