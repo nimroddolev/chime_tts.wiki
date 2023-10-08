@@ -25,6 +25,7 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
   - [`tts_playback_speed`](#tts_playback_speed)
   - [`volume_level`](#volume_level)
   - [`join_players`](#join_players)
+  - [`unjoin_players`](#unjoin_players)
   - [`cache`](#cache)
   - [`announce`](#announce)
 - [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
@@ -50,7 +51,7 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
 | **Required:**        | Yes                                          |
 | **Example:**         | `amazon_polly`                               |
 | **Default:**         | None                                         |
-| **Possible Values:** | `amazon_polly`<br>`baidu`<br>`google_cloud`<br>`google_translate`<br>`watson_tts`<br>`marytts`<br>`microsoft`<br>`cloud` (Nabu Casa Cloud TTS<br>`picotts`<br>`tts.piper`<br>`voicerss`<br>`yandextts` |
+| **Possible Values:** | `amazon_polly` (Amazon Polly)<br>`baidu` (Baidu)<br>`edge_tts` (Microsoft Edge TTS)<br>`google_cloud` (Google Cloud)<br>`google_translate` (Google Translate)<br>`watson_tts` (IBM Watson TTS)<br>`marytts` (MaryTTS)<br>`microsoft` (Microsoft Text-To-Speech)<br>`cloud` (Nabu Casa Cloud TTS)<br>`picotts` (Picto TTS)<br>`tts.piper` (Piper)<br>`voicerss` (VoiceRSS)<br>`yandextts` (Yandex TTS) |
 
 #### `chime_path`
 
@@ -109,6 +110,14 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
 | **Required:**    | No                                                                                             |
 | **Example:**     | `true`                                                                                         |
 | **Default:**     | `false`                                                                                        |
+
+#### `unjoin_players`
+
+| **Description:** | Unjoin the speakers after playback has completed. |
+| ---------------- | --------------------------------------------------|
+| **Required:**    | No                                                |
+| **Example:**     | `true`                                            |
+| **Default:**     | `false`                                           |
 
 #### `cache`
 
@@ -267,6 +276,7 @@ data:
   message: The washing's done!
   tts_platform: amazon_polly
   join_players: true
+  unjoin_players: true
 target:
   entity_id:
     - media_player.kitchen
@@ -285,6 +295,7 @@ data:
   tts_playback_speed: 120
   volume_level: 0.7
   join_players: true
+  unjoin_players: true
   cache: true
   announce: true
   language: en
@@ -297,6 +308,7 @@ target:
 ```
 In this example:
 - A drumroll is heard before the TTS audio (in an Australian accent at 120% speed), followed by a "ta-da!".
-- The three speakers are joined together for simultaneous playback and their volume is set to 70% for the announcement, and restored afterwards.
+- The three speakers are joined together for simultaneous playback and unjoined afterwards.
+- The volume is set to 70% for the announcement, and restored afterwards.
 - The audio file generated is cached.
 - If music was playing on the speakers before the service was called, it will be resumed afterwards.
