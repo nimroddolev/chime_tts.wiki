@@ -28,6 +28,7 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
   - [`unjoin_players`](#unjoin_players)
   - [`cache`](#cache)
   - [`announce`](#announce)
+  - [`options`](#options)
 - [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
   - [`language`](#language)
   - [`tld`](#tld)
@@ -134,6 +135,13 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
 | **Required:**    | No                                                                            |
 | **Example:**     | `true`                                                                        |
 | **Default:**     | `false`                                                                       |
+
+#### `options`
+
+| **Description:** | YAML options field used by TTS services |
+| ---------------- | ------------------------------------------------------------------------------|
+| **Required:**    | No                                                                            |
+| **Example:**     | voice: Wendy                                                                  |
 
 ---
 
