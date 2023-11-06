@@ -2,14 +2,159 @@
 
 The `chime_tts.say` service joins together audio files and TTS audio, and streams it to multiple `media_player` targets and supports a number of features.
 
-[Parameters](#parameters)
-- [Standard Parameters](#standard-parameters)
-- [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
-
 [YAML Examples](#yaml-examples)
 - [Basic TTS Audio](#basic-tts-audio)
 - [TTS Audio with Chime](#tts-audio-with-chime)
 - [More complex examples](#more-complex-examples)
+
+[Parameters](#parameters)
+- [Standard Parameters](#standard-parameters)
+- [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
+
+---
+
+## YAML Examples
+
+- [Basic TTS Audio](#basic-tts-audio)
+- [TTS Audio with Chime](#tts-audio-with-chime)
+  - [Use `chime_path` to play a chime before the TTS audio](#use-chime_path-to-play-a-chime-before-the-tts-audio)
+  - [Use `end_chime_path` to play a chime after the TTS audio](#use-end_chime_path-to-play-a-chime-after-the-tts-audio)
+  - [Use `chime_path` and `end_chime_path` to play a chime before and after TTS audio](#use-chime_path-and-end_chime_path-to-play-a-chime-before-and-after-tts-audio)
+- [More complex examples](#more-complex-examples)
+  - [Use `tts_playback_speed` to increase the TTS audio playback speed](#use-tts_playback_speed-to-increase-the-tts-audio-playback-speed)
+  - [Use `language` and `tld` to play TTS audio with an Australian accent on the Google Translate TTS platform](#use-language-and-tld-to-play-tts-audio-with-an-australian-accent-on-the-google-translate-tts-platform)
+  - [Use `join_players` to hear the announcement across multiple speakers at the same time (only on supported speakers)](#use-join_players-to-hear-the-announcement-across-multiple-speakers-at-the-same-time-only-on-supported-speakers)
+  - [Full example](#full-example)
+
+
+### Basic TTS Audio
+All service calls to `chime_tts.say` must include one or more `media_player` entity targets, and a data object with the TTS `message` and `tts_platform` values:
+
+```
+service: chime_tts.say
+target:
+  entity_id:
+    - media_player.living_room
+data:
+  tts_platform: google_translate
+  message: Hello world!
+```
+
+### TTS Audio with Chime
+Audio files ("chimes") can be added before and/or after the TTS audio, with `chime_path` and `end_chime_path`, respectively:
+
+#### Use `chime_path` to play a chime before the TTS audio
+```
+service: chime_tts.say
+target:
+  entity_id:
+    - media_player.living_room
+data:
+  tts_platform: google_translate
+  message: Hello world!
+  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
+```
+
+#### Use `end_chime_path` to play a chime after the TTS audio
+```
+service: chime_tts.say
+target:
+  entity_id:
+    - media_player.living_room
+data:
+  tts_platform: google_translate
+  message: Hello world!
+  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
+```
+
+#### Use `chime_path` and `end_chime_path` to play a chime before and after TTS audio
+```
+service: chime_tts.say
+target:
+  entity_id:
+    - media_player.living_room
+data:
+  tts_platform: google_translate
+  message: Hello world!
+  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
+  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
+```
+
+### More complex examples
+
+#### Use `tts_playback_speed` to increase the TTS audio playback speed
+```
+service: chime_tts.say
+data:
+  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  message: The washing's done!
+  tts_platform: amazon_polly
+  tts_playback_speed: 120
+target:
+  entity_id:
+    - media_player.kitchen
+    - media_player.dining_room
+```
+
+#### Use `language` and `tld` to play TTS audio with an Australian accent on the Google Translate TTS platform](#b-play-tts-audio-with-an-australian-accent-using-the-language-and-tld-parameters-on-the-google-translate-tts-platform)
+```
+service: chime_tts.say
+data:
+  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  message: The washing's done!
+  tts_platform: google_translate
+  language: en
+  tld: com.au
+target:
+  entity_id:
+    - media_player.kitchen
+    - media_player.dining_room
+```
+
+#### Use `join_players` to hear the announcement across multiple speakers at the same time (only on supported speakers)
+```
+service: chime_tts.say
+data:
+  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  message: The washing's done!
+  tts_platform: amazon_polly
+  join_players: true
+  unjoin_players: true
+target:
+  entity_id:
+    - media_player.kitchen
+    - media_player.dining_room
+    - media_player.bedroom
+```
+
+#### Full example
+```
+service: chime_tts.say
+data:
+  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
+  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  message: The washing's done!
+  tts_platform: google_translate
+  tts_playback_speed: 120
+  volume_level: 0.7
+  join_players: true
+  unjoin_players: true
+  cache: true
+  announce: true
+  language: en
+  tld: com.au
+target:
+  entity_id:
+    - media_player.kitchen
+    - media_player.dining_room
+    - media_player.bedroom
+```
+In this example:
+- A drumroll is heard before the TTS audio (in an Australian accent at 120% speed), followed by a "ta-da!".
+- The three speakers are joined together for simultaneous playback and unjoined afterwards.
+- The volume is set to 70% for the announcement, and restored afterwards.
+- The audio file generated is cached.
+- If music was playing on the speakers before the service was called, it will be resumed afterwards.
 
 ---
 
@@ -174,149 +319,3 @@ The `chime_tts.say` service joins together audio files and TTS audio, and stream
 | **Possible Values:** | `male`<br>`female`                                                                      |
 
 
----
-
-## YAML Examples
-
-# Table of Contents
-
-- [Basic TTS Audio](#basic-tts-audio)
-- [TTS Audio with Chime](#tts-audio-with-chime)
-  - [Use `chime_path` to play a chime before the TTS audio](#use-chime_path-to-play-a-chime-before-the-tts-audio)
-  - [Use `end_chime_path` to play a chime after the TTS audio](#use-end_chime_path-to-play-a-chime-after-the-tts-audio)
-  - [Use `chime_path` and `end_chime_path` to play a chime before and after TTS audio](#use-chime_path-and-end_chime_path-to-play-a-chime-before-and-after-tts-audio)
-- [More complex examples](#more-complex-examples)
-  - [Use `tts_playback_speed` to increase the TTS audio playback speed](#use-tts_playback_speed-to-increase-the-tts-audio-playback-speed)
-  - [Use `language` and `tld` to play TTS audio with an Australian accent on the Google Translate TTS platform](#use-language-and-tld-to-play-tts-audio-with-an-australian-accent-on-the-google-translate-tts-platform)
-  - [Use `join_players` to hear the announcement across multiple speakers at the same time (only on supported speakers)](#use-join_players-to-hear-the-announcement-across-multiple-speakers-at-the-same-time-only-on-supported-speakers)
-  - [Full example](#full-example)
-
-
-### Basic TTS Audio
-All service calls to `chime_tts.say` must include one or more `media_player` entity targets, and a data object with the TTS `message` and `tts_platform` values:
-
-```
-service: chime_tts.say
-target:
-  entity_id:
-    - media_player.living_room
-data:
-  tts_platform: google_translate
-  message: Hello world!
-```
-
-### TTS Audio with Chime
-Audio files ("chimes") can be added before and/or after the TTS audio, with `chime_path` and `end_chime_path`, respectively:
-
-#### Use `chime_path` to play a chime before the TTS audio
-```
-service: chime_tts.say
-target:
-  entity_id:
-    - media_player.living_room
-data:
-  tts_platform: google_translate
-  message: Hello world!
-  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
-```
-
-#### Use `end_chime_path` to play a chime after the TTS audio
-```
-service: chime_tts.say
-target:
-  entity_id:
-    - media_player.living_room
-data:
-  tts_platform: google_translate
-  message: Hello world!
-  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
-```
-
-#### Use `chime_path` and `end_chime_path` to play a chime before and after TTS audio
-```
-service: chime_tts.say
-target:
-  entity_id:
-    - media_player.living_room
-data:
-  tts_platform: google_translate
-  message: Hello world!
-  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
-  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
-```
-
-### More complex examples
-
-#### Use `tts_playback_speed` to increase the TTS audio playback speed
-```
-service: chime_tts.say
-data:
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
-  message: The washing's done!
-  tts_platform: amazon_polly
-  tts_playback_speed: 120
-target:
-  entity_id:
-    - media_player.kitchen
-    - media_player.dining_room
-```
-
-#### Use `language` and `tld` to play TTS audio with an Australian accent on the Google Translate TTS platform](#b-play-tts-audio-with-an-australian-accent-using-the-language-and-tld-parameters-on-the-google-translate-tts-platform)
-```
-service: chime_tts.say
-data:
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
-  message: The washing's done!
-  tts_platform: google_translate
-  language: en
-  tld: com.au
-target:
-  entity_id:
-    - media_player.kitchen
-    - media_player.dining_room
-```
-
-#### Use `join_players` to hear the announcement across multiple speakers at the same time (only on supported speakers)
-```
-service: chime_tts.say
-data:
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
-  message: The washing's done!
-  tts_platform: amazon_polly
-  join_players: true
-  unjoin_players: true
-target:
-  entity_id:
-    - media_player.kitchen
-    - media_player.dining_room
-    - media_player.bedroom
-```
-
-#### Full example
-```
-service: chime_tts.say
-data:
-  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
-  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
-  message: The washing's done!
-  tts_platform: google_translate
-  tts_playback_speed: 120
-  volume_level: 0.7
-  join_players: true
-  unjoin_players: true
-  cache: true
-  announce: true
-  language: en
-  tld: com.au
-target:
-  entity_id:
-    - media_player.kitchen
-    - media_player.dining_room
-    - media_player.bedroom
-```
-In this example:
-- A drumroll is heard before the TTS audio (in an Australian accent at 120% speed), followed by a "ta-da!".
-- The three speakers are joined together for simultaneous playback and unjoined afterwards.
-- The volume is set to 70% for the announcement, and restored afterwards.
-- The audio file generated is cached.
-- If music was playing on the speakers before the service was called, it will be resumed afterwards.
