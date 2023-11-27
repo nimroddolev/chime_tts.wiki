@@ -41,9 +41,12 @@ data:
 ```
 
 ### TTS Audio with Chime
-Audio files ("chimes") can be added before and/or after the TTS audio, with `chime_path` and `end_chime_path`, respectively:
+Audio files ("chimes") can be added before and/or after the TTS audio, by adding `chime_path` and `end_chime_path` values, respectively.
+The chimes themselves can be added from the list of chime options that come with Chime TTS (see the screenshot below) or as of your own MP3 files from your Home Assistant media folder.
 
-#### Use `chime_path` to play a chime before the TTS audio
+![chime_options](https://github.com/nimroddolev/chime_tts/assets/1849295/07ec5873-1d73-44d2-b6a1-55475eaf9d67)
+
+#### Use `chime_path` to play a chime before the TTS audio (using a 'Chime TTS' chime):
 ```
 service: chime_tts.say
 target:
@@ -52,10 +55,11 @@ target:
 data:
   tts_platform: google_translate
   message: Hello world!
-  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
+  chime_path: mp3_path_placeholder-tada
 ```
 
-#### Use `end_chime_path` to play a chime after the TTS audio
+
+#### Use `end_chime_path` to play a chime after the TTS audio (from your media folder)
 ```
 service: chime_tts.say
 target:
@@ -64,7 +68,7 @@ target:
 data:
   tts_platform: google_translate
   message: Hello world!
-  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  end_chime_path: /media/sounds/doorbell.mp3
 ```
 
 #### Use `chime_path` and `end_chime_path` to play a chime before and after TTS audio
@@ -76,8 +80,8 @@ target:
 data:
   tts_platform: google_translate
   message: Hello world!
-  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
-  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  chime_path: mp3_path_placeholder-drumroll
+  end_chime_path: /media/sounds/doorbell.mp3
 ```
 
 ### More complex examples
@@ -86,7 +90,7 @@ data:
 ```
 service: chime_tts.say
 data:
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  chime_path: mp3_path_placeholder-tada
   message: The washing's done!
   tts_platform: amazon_polly
   tts_playback_speed: 120
@@ -100,7 +104,7 @@ target:
 ```
 service: chime_tts.say
 data:
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  chime_path: mp3_path_placeholder-tada
   message: The washing's done!
   tts_platform: google_translate
   language: en
@@ -115,7 +119,7 @@ target:
 ```
 service: chime_tts.say
 data:
-  chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  chime_path: mp3_path_placeholder-tada
   message: The washing's done!
   tts_platform: amazon_polly
   join_players: true
@@ -131,8 +135,8 @@ target:
 ```
 service: chime_tts.say
 data:
-  chime_path: custom_components/chime_tts/mp3s/drumroll.mp3
-  end_chime_path: custom_components/chime_tts/mp3s/tada.mp3
+  chime_path: mp3_path_placeholder-drumroll
+  end_chime_path: /media/sounds/cheer.mp3
   message: The washing's done!
   tts_platform: google_translate
   tts_playback_speed: 120
@@ -150,7 +154,7 @@ target:
     - media_player.bedroom
 ```
 In this example:
-- A drumroll is heard before the TTS audio (in an Australian accent at 120% speed), followed by a "ta-da!".
+- A drumroll is heard before the TTS audio (in an Australian accent at 120% speed), followed by a cheer sound effect from the media folder.
 - The three speakers are joined together for simultaneous playback and unjoined afterwards.
 - The volume is set to 70% for the announcement, and restored afterwards.
 - The audio file generated is cached.
@@ -204,7 +208,7 @@ In this example:
 | **Description:**     | The file path for the audio to insert **before** the TTS audio |
 | -------------------- | -------------------------------------------------------------- |
 | **Required:**        | No                                                             |
-| **Example 1:**       | One of the Chime TTS presets:<br>`custom_components/chime_tts/mp3s/bells.mp3`<br>`custom_components/chime_tts/mp3s/bells_2.mp3`<br>`custom_components/chime_tts/mp3s/bright.mp3`<br>`custom_components/chime_tts/mp3s/chirp.mp3`<br>`custom_components/chime_tts/mp3s/choir.mp3`<br>`custom_components/chime_tts/mp3s/chord.mp3`<br>`custom_components/chime_tts/mp3s/classical.mp3`<br>`custom_components/chime_tts/mp3s/ding_dong.mp3`<br>`custom_components/chime_tts/mp3s/drumroll.mp3`<br>`custom_components/chime_tts/mp3s/dun_dun_dun`<br>`custom_components/chime_tts/mp3s/error.mp3`<br>`custom_components/chime_tts/mp3s/glockenspiel.mp3`<br>`custom_components/chime_tts/mp3s/hail.mp3`<br>`custom_components/chime_tts/mp3s/marimba.mp3`<br>`custom_components/chime_tts/mp3s/mario_coin.mp3`<br>`custom_components/chime_tts/mp3s/microphone_tap`<br>`custom_components/chime_tts/mp3s/tada.mp3`<br>`custom_components/chime_tts/mp3s/toast`<br>`custom_components/chime_tts/mp3s/twenty_four.mp3`<br>`custom_components/chime_tts/mp3s/sad_trombone.mp3`<br>`custom_components/chime_tts/mp3s/whistle` |
+| **Example 1:**       | One of the Chime TTS presets:<br>`mp3_path_placeholder-bells`<br>`mp3_path_placeholder-bells_2`<br>`mp3_path_placeholder-bright`<br>`mp3_path_placeholder-chirp`<br>`mp3_path_placeholder-choir`<br>`mp3_path_placeholder-chord`<br>`mp3_path_placeholder-classical`<br>`mp3_path_placeholder-ding_dong`<br>`mp3_path_placeholder-drumroll`<br>`mp3_path_placeholder-dun_dun_dun`<br>`mp3_path_placeholder-error`<br>`mp3_path_placeholder-glockenspiel`<br>`mp3_path_placeholder-hail`<br>`mp3_path_placeholder-marimba`<br>`mp3_path_placeholder-mario_coin`<br>`mp3_path_placeholder-microphone_tap`<br>`mp3_path_placeholder-tada`<br>`mp3_path_placeholder-toast`<br>`mp3_path_placeholder-twenty_four`<br>`mp3_path_placeholder-sad_trombone`<br>`mp3_path_placeholder-whistle` |
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
 
@@ -213,7 +217,7 @@ In this example:
 | **Description:**     | The file path for the audio to insert **after** the TTS audio |
 | -------------------- | -------------------------------------------------------------- |
 | **Required:**        | No                                                             |
-| **Example 1:**       | One of the Chime TTS presets:<br>`custom_components/chime_tts/mp3s/bells.mp3`<br>`custom_components/chime_tts/mp3s/bells_2.mp3`<br>`custom_components/chime_tts/mp3s/bright.mp3`<br>`custom_components/chime_tts/mp3s/chirp.mp3`<br>`custom_components/chime_tts/mp3s/choir.mp3`<br>`custom_components/chime_tts/mp3s/chord.mp3`<br>`custom_components/chime_tts/mp3s/classical.mp3`<br>`custom_components/chime_tts/mp3s/ding_dong.mp3`<br>`custom_components/chime_tts/mp3s/drumroll.mp3`<br>`custom_components/chime_tts/mp3s/dun_dun_dun`<br>`custom_components/chime_tts/mp3s/error.mp3`<br>`custom_components/chime_tts/mp3s/glockenspiel.mp3`<br>`custom_components/chime_tts/mp3s/hail.mp3`<br>`custom_components/chime_tts/mp3s/marimba.mp3`<br>`custom_components/chime_tts/mp3s/mario_coin.mp3`<br>`custom_components/chime_tts/mp3s/microphone_tap`<br>`custom_components/chime_tts/mp3s/tada.mp3`<br>`custom_components/chime_tts/mp3s/toast`<br>`custom_components/chime_tts/mp3s/twenty_four.mp3`<br>`custom_components/chime_tts/mp3s/sad_trombone.mp3`<br>`custom_components/chime_tts/mp3s/whistle` |
+| **Example 1:**       | One of the Chime TTS presets:<br>`mp3_path_placeholder-bells`<br>`mp3_path_placeholder-bells_2`<br>`mp3_path_placeholder-bright`<br>`mp3_path_placeholder-chirp`<br>`mp3_path_placeholder-choir`<br>`mp3_path_placeholder-chord`<br>`mp3_path_placeholder-classical`<br>`mp3_path_placeholder-ding_dong`<br>`mp3_path_placeholder-drumroll`<br>`mp3_path_placeholder-dun_dun_dun`<br>`mp3_path_placeholder-error`<br>`mp3_path_placeholder-glockenspiel`<br>`mp3_path_placeholder-hail`<br>`mp3_path_placeholder-marimba`<br>`mp3_path_placeholder-mario_coin`<br>`mp3_path_placeholder-microphone_tap`<br>`mp3_path_placeholder-tada`<br>`mp3_path_placeholder-toast`<br>`mp3_path_placeholder-twenty_four`<br>`mp3_path_placeholder-sad_trombone`<br>`mp3_path_placeholder-whistle` |
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
 
