@@ -74,7 +74,7 @@ Chime TTS adds three new services to your Home Assistant instance: `chime_tts.sa
 
 ### Configuration
 
-![chime_tts_options](https://github.com/nimroddolev/chime_tts/assets/1849295/b42aeebc-4a06-41bb-9b40-90df65263673)
+![chime_tts_options](https://github.com/nimroddolev/chime_tts/assets/1849295/303202cb-a5f1-4c57-8697-ab666bd868ef)
 
 You can customise the following elements for the `chime_tts.say` and `chime_tts.say_url` services:
 
