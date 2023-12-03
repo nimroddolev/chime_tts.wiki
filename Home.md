@@ -8,6 +8,7 @@ Chime TTS is a Home Assistant integration that eliminates the audio lag between 
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [How Do I Use It?](#how-do-i-use-it)
+- [Configuration](#configuration)
 - [Support and Discussion](#support-and-discussion)
 - [Show your Support!](#show-your-support)
 
