@@ -1,6 +1,37 @@
 # `chime_tts.say` Service
 
-The `chime_tts.say` service joins together audio files and TTS audio, and streams it to multiple `media_player` targets and supports a number of features.
+The `chime_tts.say` service joins together audio files ("chimes") and TTS audio, and then streams it to `media_player` target/s. The service supports a number of features.
+
+### TTS Audio with Chime
+You can add audio "chimes" before and/or after the TTS audio, by adding `chime_path` and `end_chime_path` values, respectively.
+
+The values for the chimes can be added in a number of ways:
+
+#### 1. From the UI chime list
+Use the drop-down chime list to select a preset chime sound effect:
+
+![chime_options](https://github.com/nimroddolev/chime_tts/assets/1849295/5444788c-718f-4542-b153-2cb402ab210e)
+
+or
+
+#### 2. File Path
+To use an audio file on your Home Assistant instance, include its full file path:
+
+![chime_path](https://github.com/nimroddolev/chime_tts/assets/1849295/0ce64854-3e2e-4424-9b63-b4762af4a198)
+
+or
+
+### 3. Custom Chime Slots
+You can set up to 5 custom chimes to custom slots which are at the end of the drop-down list in the UI, allowing you to save your own chimes for future use.
+Enter the full path to your custom audio file in one of the custom chime slots in the Chime TTS configuration page:
+
+`Settings` --> `Devices & services` --> `Chime TTS` --> `CONFIGURE`
+
+Once added, you can select it from the chime drop-down list UI:
+
+![config_custom_1](https://github.com/nimroddolev/chime_tts/assets/1849295/71d89ed7-7706-47a2-be3c-77991675e10a) ![custom](https://github.com/nimroddolev/chime_tts/assets/1849295/5f5798af-3518-4117-8875-a0f5deb0a57b)
+
+---
 
 [YAML Examples](#yaml-examples)
 - [Basic TTS Audio](#basic-tts-audio)
@@ -39,13 +70,6 @@ data:
   tts_platform: google_translate
   message: Hello world!
 ```
-
-### TTS Audio with Chime
-Audio files ("chimes") can be added before and/or after the TTS audio, by adding `chime_path` and `end_chime_path` values, respectively.
-The chimes themselves can be added from the list of chime options that come with Chime TTS (see the animation below) or as of your own MP3 files from your Home Assistant media folder, for example: `/media/sound/my_chime_file.mp3`.
-
-![chime_options](https://github.com/nimroddolev/chime_tts/assets/1849295/5444788c-718f-4542-b153-2cb402ab210e)
-
 
 #### Use `chime_path` to play a chime before the TTS audio (using a 'Chime TTS' chime):
 ```
