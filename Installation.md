@@ -32,6 +32,8 @@ Or:
 5. Place them into the new ```custom_components/chime_tts``` directory you created.
 6. Restart Home Assistant.
 
+## NOTE: If you are not using running Home Assistant Operating System (HAOS) please make sure to install ffmpeg.
+
 ## 2. Add the Chime TTS Integration
 
 1. Click this button:
