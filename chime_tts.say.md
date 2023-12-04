@@ -1,52 +1,42 @@
 # `chime_tts.say` Service
 
-The `chime_tts.say` service joins together audio files ("chimes") and TTS audio, and then streams it to `media_player` target/s. The service supports a number of features.
+The `chime_tts.say` service joins together audio files ("chimes") and TTS audio, and then streams it to `media_player` target/s.
 
-### TTS Audio with Chime
+## TTS Audio with Chime
 You can add audio "chimes" before and/or after the TTS audio, by adding `chime_path` and `end_chime_path` values, respectively.
 
-The values for the chimes can be added in a number of ways:
+Chimes can be added via the UI in 3 ways:
 
-#### 1. From the UI chime list
-Use the drop-down chime list to select a preset chime sound effect:
+### 1. From the chime list UI
+Use the drop-down chime list in the UI to select a preset chime sound effect:
 
 ![chime_options](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_options.gif)
 
 
 or
 
-#### 2. File Path
-To use an audio file on your Home Assistant instance, include its full file path:
+### 2. From a custom file path
+You can use your own custom audio files from your Home Assistant instance by including the full file path to the file:
 
 ![chime_path](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_path.png)
 
 or
 
-### 3. Custom Chime Slots
-You can set up to 5 custom chimes to custom slots which are at the end of the drop-down list in the UI, allowing you to save your own chimes for future use.
-Enter the full path to your custom audio file in one of the custom chime slots in the Chime TTS configuration page:
+### 3. Custom chime slots for the chime list UI
+You can set up to 5 custom chime slots which appear at the end of the drop-down list in the UI, allowing you to save your own custom chimes for easier use.
+Enter the full file paths to your custom audio files in the Chime TTS configuration page:
 
 `Settings` --> `Devices & services` --> `Chime TTS` --> `CONFIGURE`
 
-Once added, you can select it from the chime drop-down list UI:
+Once added, you can select your custom chimes from the chime list UI:
 
 ![config_custom_1](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/config_custom_1.png)
 ![custom](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/custom_1.gif)
 
 ---
 
-[YAML Examples](#yaml-examples)
-- [Basic TTS Audio](#basic-tts-audio)
-- [TTS Audio with Chime](#tts-audio-with-chime)
-- [More complex examples](#more-complex-examples)
-
-[Parameters](#parameters)
-- [Standard Parameters](#standard-parameters)
-- [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
-
----
-
 ## YAML Examples
+The following YAML examples cover additional features provided by the `chime_tts.say` service:
 
 - [Basic TTS Audio](#basic-tts-audio)
 - [TTS Audio with Chime](#tts-audio-with-chime)
@@ -58,6 +48,30 @@ Once added, you can select it from the chime drop-down list UI:
   - [Use `language` and `tld` to play TTS audio with an Australian accent on the Google Translate TTS platform](#use-language-and-tld-to-play-tts-audio-with-an-australian-accent-on-the-google-translate-tts-platform)
   - [Use `join_players` to hear the announcement across multiple speakers at the same time (only on supported speakers)](#use-join_players-to-hear-the-announcement-across-multiple-speakers-at-the-same-time-only-on-supported-speakers)
   - [Full example](#full-example)
+
+## Parameters
+The `chime_tts.say` service has standard parameters used by all TTS platforms, and additional parameters used by specific TTS platforms.
+
+- [Standard Parameters](#standard-parameters)
+  - [`message`](#message)
+  - [`tts_platform`](#tts_platform)
+  - [`chime_path`](#chime_path)
+  - [`end_chime_path`](#end_chime_path)
+  - [`delay`](#delay)
+  - [`final_delay`](#final_delay)
+  - [`tts_playback_speed`](#tts_playback_speed)
+  - [`volume_level`](#volume_level)
+  - [`join_players`](#join_players)
+  - [`unjoin_players`](#unjoin_players)
+  - [`cache`](#cache)
+  - [`announce`](#announce)
+  - [`options`](#options)
+- [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
+  - [`language`](#language)
+  - [`tld`](#tld)
+  - [`gender`](#gender)
+
+---
 
 
 ### Basic TTS Audio
@@ -191,27 +205,9 @@ In this example:
 
 ## Parameters
 
-- [Standard Parameters](#standard-parameters)
-  - [`message`](#message)
-  - [`tts_platform`](#tts_platform)
-  - [`chime_path`](#chime_path)
-  - [`end_chime_path`](#end_chime_path)
-  - [`delay`](#delay)
-  - [`final_delay`](#final_delay)
-  - [`tts_playback_speed`](#tts_playback_speed)
-  - [`volume_level`](#volume_level)
-  - [`join_players`](#join_players)
-  - [`unjoin_players`](#unjoin_players)
-  - [`cache`](#cache)
-  - [`announce`](#announce)
-  - [`options`](#options)
-- [Additional Parameters (not supported by all TTS platforms)](#additional-parameters-not-supported-by-all-tts-platforms)
-  - [`language`](#language)
-  - [`tld`](#tld)
-  - [`gender`](#gender)
-
-
 ### Standard Parameters
+The following parameters can be used across all TTS platforms:
+
 
 #### `message`
 
@@ -322,6 +318,7 @@ In this example:
 ---
 
 ### Additional parameters (not supported by all TTS platforms)
+The following parameters can be used with select TTS platforms, as outlined below:
 
 #### `language`
 
