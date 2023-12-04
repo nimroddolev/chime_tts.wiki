@@ -10,14 +10,15 @@ The values for the chimes can be added in a number of ways:
 #### 1. From the UI chime list
 Use the drop-down chime list to select a preset chime sound effect:
 
-![chime_options](https://github.com/nimroddolev/chime_tts/assets/1849295/5444788c-718f-4542-b153-2cb402ab210e)
+![chime_options](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_options.gif)
+
 
 or
 
 #### 2. File Path
 To use an audio file on your Home Assistant instance, include its full file path:
 
-![chime_path](https://github.com/nimroddolev/chime_tts/assets/1849295/0ce64854-3e2e-4424-9b63-b4762af4a198)
+![chime_path](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_path.png)
 
 or
 
@@ -29,7 +30,8 @@ Enter the full path to your custom audio file in one of the custom chime slots i
 
 Once added, you can select it from the chime drop-down list UI:
 
-![config_custom_1](https://github.com/nimroddolev/chime_tts/assets/1849295/71d89ed7-7706-47a2-be3c-77991675e10a) ![custom](https://github.com/nimroddolev/chime_tts/assets/1849295/5f5798af-3518-4117-8875-a0f5deb0a57b)
+![config_custom_1](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/config_custom_1.png)
+![custom](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/custom_1.gif)
 
 ---
 
