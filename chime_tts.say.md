@@ -219,6 +219,9 @@ The following parameters can be used across all TTS platforms:
 
 #### `tts_platform`
 
+**Note:** Chime TTS works __with__ [TTS Platform integrations](https://www.home-assistant.io/integrations/#text-to-speech), but you need to add them to your Home Assistant instance yourself beforehand.
+
+
 | **Description:**     | TTS platform to be used to create TTS audio. |
 | -------------------- | -------------------------------------------- |
 | **Required:**        | Yes                                          |
