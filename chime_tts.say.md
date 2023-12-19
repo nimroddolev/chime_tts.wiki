@@ -141,7 +141,7 @@ target:
     - media_player.dining_room
 ```
 
-#### Use `language` and `tld` to play TTS audio with an Australian accent on the Google Translate TTS platform](#b-play-tts-audio-with-an-australian-accent-using-the-language-and-tld-parameters-on-the-google-translate-tts-platform)
+#### Use `language` and `tld` to play TTS audio with an Australian accent on the [Google Translate TTS platform](#b-play-tts-audio-with-an-australian-accent-using-the-language-and-tld-parameters-on-the-google-translate-tts-platform)
 ```
 service: chime_tts.say
 data:
