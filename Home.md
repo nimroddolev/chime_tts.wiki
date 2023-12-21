@@ -19,7 +19,6 @@ Chime TTS is a custom Home Assistant integration that eliminates the audio lag b
 - [How Do I Use It?](#how-do-i-use-it)
 - [Configuration](#configuration)
 - [Support and Discussion](#support-and-discussion)
-- [Show your Support!](#show-your-support)
 
 ---
 
@@ -102,14 +101,6 @@ You can customise the following elements for the `chime_tts.say` and `chime_tts.
 ## Support and Discussion
 
 For questions, suggestions, and community discussion about Chime TTS, visit our [Community Forum](https://community.home-assistant.io/t/chime-tts-play-audio-before-after-tts-audio-lag-free/578430).
-
-***
-
-## Show Your Support!
-
-If you find Chime TTS useful, consider showing your support:
-
-<a href="https://www.buymeacoffee.com/nimroddolev" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width=160px style="height: 30px !important; width: 160px !important;"></a>
 
 [forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg?style=popout
 [forum]: https://community.home-assistant.io/t/chime-tts-play-audio-before-after-tts-audio-lag-free/578430
