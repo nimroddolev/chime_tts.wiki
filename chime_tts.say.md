@@ -67,6 +67,7 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
   - [`join_players`](#join_players)
   - [`unjoin_players`](#unjoin_players)
   - [`cache`](#cache)
+  - [`audio_conversion`](#audio_conversion)
   - [`announce`](#announce)
   - [`options`](#options)
 
@@ -163,6 +164,14 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 | **Required:**    | No                                                                   |
 | **Example:**     | `true`                                                               |
 | **Default:**     | `false`                                                              |
+
+#### `audio_conversion`
+
+| **Description:** | Convert the generated audio via FFmpeg to work with Alexa speakers, or convert with any FFmpeg arguments. |
+| ---------------- | ----------------------------------------------------------------------------|
+| **Required:**    | No                                                                          |
+| **Example:**     | `Alexa` or any FFmpeg arguments, eg: `-y -ac 2 -codec:a libmp3lame -b:a 48k -ar 24000 -write_xing 0` |
+| **Default:**     | None                                                                        |
 
 #### `announce`
 
