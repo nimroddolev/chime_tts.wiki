@@ -45,7 +45,7 @@ sequence:
       tld: com.au
   - service: notify.alexa_media
     data:
-      message: <audio src= "{{chime_tts.url}}"/>
+      message: <audio src="{{chime_tts.url}}"/>
       target:
         - media_player.echo_speaker
       data:
