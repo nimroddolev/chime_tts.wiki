@@ -30,7 +30,9 @@ Use cases may include playing Chime TTS audio on media_players such as Alexa (se
 ## Alexa Speakers
 For MP3 playback on Alexa speakers, the MP3 file must be publicly available and match Alexa's MP3 format.
 
-This can be done in a sequence by calling (1) the `chime_tts.say_url` service with the `audio_conversion` parameter set to "Alexa" to generate a public MP3 converted to be suitable for Alexa playback, and (2) a service all to `notify.alexa_media` to play the MP3:
+This can be done in a sequence:
+1. Call the `chime_tts.say_url` service with the `audio_conversion` parameter set to "Alexa" to generate a public MP3 converted to be suitable for Alexa playback
+2. Call the `notify.alexa_media` service to play the MP3:
 
 ```
 sequence:
