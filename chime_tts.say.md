@@ -57,6 +57,11 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 
 ### Standard Parameters
   - [`message`](#message)
+    - [Basic Usage: Text](#basic-usage-text)
+    - [Advanced Usage: "Segment" sequences](#advanced-usage-segment-sequences)
+      - [`tts` Segment Type](#tts-segment-type)
+      - [`chime` Segment Type](#chime-segment-type)
+      - [`delay` Segment Type](#delay-segment-type)
   - [`tts_platform`](#tts_platform)
   - [`chime_path`](#chime_path)
   - [`end_chime_path`](#end_chime_path)
@@ -73,30 +78,168 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 
 #### `message`
 
-| **Description:** | The text to be converted into TTS audio. |
-| ---------------- | ---------------------------------------- |
-| **Required:**    | Yes                                      |
-| **Example:**     | `The washing's done!`                    |
-| **Default:**     | None                                     |
+#### Basic Usage: Text
+
+  The `message` parameter is used to define the text the TTS platform uses to generate TTS audio.
+
+  | **Description:** | The text to be converted into TTS audio. |
+  | ---------------- | ---------------------------------------- |
+  | **Required:**    | Yes                                      |
+  | **Example:**     | `The washing's done!`                    |
+  | **Default:**     | None                                     |
+
+#### Advanced Usage: "Segment" sequences
+
+The `message` parameter can also define a YAML sequence built from 3 different "segment" types: [`tts`](#tts-segment-type), [`chime`](#chime-segment-type) and [`delay`](#delay-segment-type). These segments can be used together to create any combination, for example:
+
+![message_segments](https://github.com/nimroddolev/chime_tts/assets/1849295/d51b8de0-1469-442b-ac09-514f3c249b10)
+
+```
+service: chime_tts.say
+target:
+  entity_id: media_player.kitchen_speaker
+data:
+  chime_path: chord
+  end_chime_path: tada
+  delay: 0
+  tts_platform: google_translate
+  language: en
+  message:
+    - type: tts
+      message: Greetings friend!
+      tts_platform: amazon_polly
+    - type: chime
+      path: bells_2
+    - type: tts
+      message: Hola amigo!
+      language: es
+      options:
+        tld: es
+    - type: delay
+      length: 1000
+    - type: tts
+      message: G'day mate!
+      cache: true
+      tts_playback_speed: 115
+      options:
+        tld: com.au
+```
+
+---
+
+#### `tts` Segment Type
+
+The tts segment type supports all the TTS-related parameters ([`options`](#options), [`tts_platform`](#tts_platform), [`tts_playback_speed`](#tts_playback_speed), [`language`](#language) and [`cache`](#cache)), which allow you to use different TTS providers, languages, voices and rates of speech for different TTS segments within the same message.
+
+You can split your TTS text into static & dynamic segments, and `cache` the static phrases to save latency time, and also reduce API calls to paid TTS service providers, saving money.
+
+```
+service: chime_tts.say
+target:
+  entity_id: media_player.kitchen_speaker
+data:
+  chime_path: classical
+  end_chime_path: marimba
+  tts_platform: google_translate
+  cache: false
+  language: en
+  message:
+    - type: tts
+      message: May I please have your attention?
+      cache: true
+    - type: tts
+      message: It is officially time to move the washing to the dryer
+      options:
+        tld: co.uk
+    - type: tts
+      message: Vámonos!
+      language: es
+      options:
+        tld: es
+      tts_playback_speed: 115
+```
+
+---
+
+#### `chime` Segment Type
+
+The chime segment allows you to insert chimes anywhere in your messages, and not just at the start (via [`chime_path`](#chime_path)) or end (via [`end_chime_path`](#end_chime_path)).
+
+The chime path values can either be those from the preset chime options list, or paths to your own custom files.
+
+The `chime` segment also supports a `delay` parameter to add a delay duration (in miliseconds) after the chime. This value overrides the main `delay` parameter.
+
+
+```
+service: chime_tts.say
+target:
+  entity_id: media_player.kitchen_speaker
+data:
+  chime_path: toast
+  end_chime_path: tada
+  delay: 250
+  tts_platform: google_translate
+  cache: false
+  language: en
+  message:
+    - type: tts
+      message: And the winner is, drumroll please
+    - type: chime
+      path: drumroll
+      delay: 500
+    - type: tts
+      message: You!
+      delay: 0
+    - type: chime
+      path: /config/media/sounds/my_chimes/hooray.mp3
+    - type: tts
+      message: You get to move the washing to the dryer!
+```
+
+---
+
+#### `delay` Segment Type
+
+The delay segment allows you to add additional delay/s into the message. This might be useful for repeating a message, or for dramatic effect 🎭
+
+```
+service: chime_tts.say
+target:
+  entity_id: media_player.kitchen_speaker
+data:
+  chime_path: toast
+  end_chime_path: tada
+  tts_platform: google_translate
+  cache: false
+  language: en
+  message:
+    - type: tts
+      message: Hey, do you hear that? Just listen.
+    - type: delay
+      duration: 1000
+    - type: tts
+      message: Yep, sounds like clothes waiting to be moved to the dryer
+```
+
+---
 
 #### `tts_platform`
 
 **Note:** Chime TTS works __with__ [TTS Platform integrations](https://www.home-assistant.io/integrations/#text-to-speech), but you need to add them to your Home Assistant instance yourself beforehand.
-
 
 | **Description:**     | TTS platform to be used to create TTS audio. |
 | -------------------- | -------------------------------------------- |
 | **Required:**        | Yes                                          |
 | **Example:**         | `amazon_polly`                               |
 | **Default:**         | None                                         |
-| **Possible Values:** | `amazon_polly` (Amazon Polly)<br>`baidu` (Baidu)<br>`edge_tts` (Microsoft Edge TTS)<br>`google_cloud` (Google Cloud)<br>`google_translate` (Google Translate)<br>`watson_tts` (IBM Watson TTS)<br>`marytts` (MaryTTS)<br>`microsoft` (Microsoft Text-To-Speech)<br>`cloud` (Nabu Casa Cloud TTS)<br>`picotts` (Picto TTS)<br>`tts.piper` (Piper)<br>`voicerss` (VoiceRSS)<br>`yandextts` (Yandex TTS) |
+| **Possible Values:** | `amazon_polly` (Amazon Polly)<br>`baidu` (Baidu)<br>`edge_tts` (Microsoft Edge TTS)<br>`google_cloud` (Google Cloud)<br>`google_translate` (Google Translate)<br>`openai_tts` (OpenAI TTS)<br>`watson_tts` (IBM Watson TTS)<br>`marytts` (MaryTTS)<br>`microsoft` (Microsoft Text-To-Speech)<br>`cloud` (Nabu Casa Cloud TTS)<br>`picotts` (Picto TTS)<br>`tts.piper` (Piper)<br>`voicerss` (VoiceRSS)<br>`yandextts` (Yandex TTS) |
 
 #### `chime_path`
 
 | **Description:**     | The file path for the audio to insert **before** the TTS audio |
 | -------------------- | -------------------------------------------------------------- |
 | **Required:**        | No                                                             |
-| **Example 1:**       | One of the Chime TTS presets:<br>`mp3_path_placeholder-bells`<br>`mp3_path_placeholder-bells_2`<br>`mp3_path_placeholder-bright`<br>`mp3_path_placeholder-chirp`<br>`mp3_path_placeholder-choir`<br>`mp3_path_placeholder-chord`<br>`mp3_path_placeholder-classical`<br>`mp3_path_placeholder-ding_dong`<br>`mp3_path_placeholder-drumroll`<br>`mp3_path_placeholder-dun_dun_dun`<br>`mp3_path_placeholder-error`<br>`mp3_path_placeholder-glockenspiel`<br>`mp3_path_placeholder-hail`<br>`mp3_path_placeholder-marimba`<br>`mp3_path_placeholder-mario_coin`<br>`mp3_path_placeholder-microphone_tap`<br>`mp3_path_placeholder-tada`<br>`mp3_path_placeholder-toast`<br>`mp3_path_placeholder-twenty_four`<br>`mp3_path_placeholder-sad_trombone`<br>`mp3_path_placeholder-whistle` |
+| **Example 1:**       | One of the Chime TTS presets:<br>`bells`<br>`bells_2`<br>`bright`<br>`chirp`<br>`choir`<br>`chord`<br>`classical`<br>`ding_dong`<br>`drumroll`<br>`dun_dun_dun`<br>`error`<br>`glockenspiel`<br>`hail`<br>`marimba`<br>`mario_coin`<br>`microphone_tap`<br>`tada`<br>`toast`<br>`twenty_four`<br>`sad_trombone`<br>`whistle` |
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
 
@@ -105,7 +248,7 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 | **Description:**     | The file path for the audio to insert **after** the TTS audio |
 | -------------------- | -------------------------------------------------------------- |
 | **Required:**        | No                                                             |
-| **Example 1:**       | One of the Chime TTS presets:<br>`mp3_path_placeholder-bells`<br>`mp3_path_placeholder-bells_2`<br>`mp3_path_placeholder-bright`<br>`mp3_path_placeholder-chirp`<br>`mp3_path_placeholder-choir`<br>`mp3_path_placeholder-chord`<br>`mp3_path_placeholder-classical`<br>`mp3_path_placeholder-ding_dong`<br>`mp3_path_placeholder-drumroll`<br>`mp3_path_placeholder-dun_dun_dun`<br>`mp3_path_placeholder-error`<br>`mp3_path_placeholder-glockenspiel`<br>`mp3_path_placeholder-hail`<br>`mp3_path_placeholder-marimba`<br>`mp3_path_placeholder-mario_coin`<br>`mp3_path_placeholder-microphone_tap`<br>`mp3_path_placeholder-tada`<br>`mp3_path_placeholder-toast`<br>`mp3_path_placeholder-twenty_four`<br>`mp3_path_placeholder-sad_trombone`<br>`mp3_path_placeholder-whistle` |
+| **Example 1:**       | One of the Chime TTS presets:<br>`bells`<br>`bells_2`<br>`bright`<br>`chirp`<br>`choir`<br>`chord`<br>`classical`<br>`ding_dong`<br>`drumroll`<br>`dun_dun_dun`<br>`error`<br>`glockenspiel`<br>`hail`<br>`marimba`<br>`mario_coin`<br>`microphone_tap`<br>`tada`<br>`toast`<br>`twenty_four`<br>`sad_trombone`<br>`whistle` |
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
 
@@ -119,7 +262,7 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 
 #### `final_delay`
 
-| **Description:** | The delay (in milliseconds) to insert after the chime audio and the TTS audio |
+| **Description:** | The delay (in milliseconds) to insert after the chimes and the TTS audio |
 | ---------------- | ----------------------------------------------------------------------------- |
 | **Required:**    | No                                                                            |
 | **Example:**     | `200`                                                                         |
@@ -170,7 +313,8 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 | **Description:** | Convert the generated audio via FFmpeg to work with Alexa speakers, or convert with any FFmpeg arguments. |
 | ---------------- | ----------------------------------------------------------------------------|
 | **Required:**    | No                                                                          |
-| **Example:**     | `Alexa` or any FFmpeg arguments, eg: `-y -ac 2 -codec:a libmp3lame -b:a 48k -ar 24000 -write_xing 0` |
+| **Example 1:**   | `Alexa`                                                                     |
+| **Example 2:**   | Any FFmpeg arguments, eg:<br>`-y -ac 2 -codec:a libmp3lame -b:a 48k -ar 24000 -write_xing 0` |
 | **Default:**     | None                                                                        |
 
 #### `announce`
@@ -261,7 +405,7 @@ target:
 data:
   tts_platform: google_translate
   message: Hello world!
-  chime_path: mp3_path_placeholder-tada
+  chime_path: tada
 ```
 
 
@@ -286,7 +430,7 @@ target:
 data:
   tts_platform: google_translate
   message: Hello world!
-  chime_path: mp3_path_placeholder-drumroll
+  chime_path: drumroll
   end_chime_path: /media/sounds/doorbell.mp3
 ```
 
@@ -296,7 +440,7 @@ data:
 ```
 service: chime_tts.say
 data:
-  chime_path: mp3_path_placeholder-tada
+  chime_path: tada
   message: The washing's done!
   tts_platform: amazon_polly
   tts_playback_speed: 120
@@ -310,7 +454,7 @@ target:
 ```
 service: chime_tts.say
 data:
-  chime_path: mp3_path_placeholder-tada
+  chime_path: tada
   message: The washing's done!
   tts_platform: google_translate
   language: en
@@ -325,7 +469,7 @@ target:
 ```
 service: chime_tts.say
 data:
-  chime_path: mp3_path_placeholder-tada
+  chime_path: tada
   message: The washing's done!
   tts_platform: amazon_polly
   join_players: true
@@ -341,7 +485,7 @@ target:
 ```
 service: chime_tts.say
 data:
-  chime_path: mp3_path_placeholder-drumroll
+  chime_path: drumroll
   end_chime_path: /media/sounds/cheer.mp3
   message: The washing's done!
   tts_platform: google_translate
