@@ -43,7 +43,7 @@ Enter the full file paths to your custom audio files in the Chime TTS configurat
 
 `Settings` --> `Devices & services` --> `Chime TTS` --> `CONFIGURE`
 
-![config_custom_1](https://github.com/nimroddolev/chime_tts/assets/1849295/46181138-3084-42da-9baa-401859cc8b1d)
+![config_custom_1](https://github.com/nimroddolev/chime_tts/assets/1849295/f1b9e5b6-3f4f-4ef4-a31d-d48d3e1fb4ee)
 
 Once added, you can select your custom chimes from the chime list UI:
 
