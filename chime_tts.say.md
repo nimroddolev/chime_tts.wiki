@@ -18,7 +18,7 @@ The `chime_tts.say` service joins together audio files ("chimes") and TTS audio,
 ---
 
 ## TTS Audio with Chime
-You can add audio "chimes" before and/or after the TTS audio, by adding `chime_path` and `end_chime_path` values, respectively.
+You can add audio "chimes" before TTS audio ([`chime_path`](#chime_path)) after TTS audio ([`end_chime_path`](#end_chime_path)) and in between TTS audio ([`message` segments](#advanced-usage-segment-sequences)).
 
 Chimes can be added via the UI in 3 ways:
 
