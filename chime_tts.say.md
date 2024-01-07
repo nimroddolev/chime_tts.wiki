@@ -116,6 +116,7 @@ data:
       language: es
       options:
         tld: es
+      delay: 500
     - type: delay
       length: 1000
     - type: tts
@@ -125,14 +126,20 @@ data:
       options:
         tld: com.au
 ```
-
+ 
 ---
 
 #### `tts` Segment Type
 
-The tts segment type supports all the TTS-related parameters ([`options`](#options), [`tts_platform`](#tts_platform), [`tts_playback_speed`](#tts_playback_speed), [`language`](#language) and [`cache`](#cache)), which allow you to use different TTS providers, languages, voices and rates of speech for different TTS segments within the same message.
+The tts segment type supports all the TTS-related parameters ([`options`](#options), [`tts_platform`](#tts_platform), [`tts_playback_speed`](#tts_playback_speed), [`language`](#language), [`cache`](#cache)) and [`delay`](#delay), which allow you to use different TTS providers, languages, voices and rates of speech for different TTS segments within the same message.
 
 You can split your TTS text into static & dynamic segments, and `cache` the static phrases to save latency time, and also reduce API calls to paid TTS service providers, saving money.
+
+Overriding Parameters:
+1. A TTS segment's `options` field will only override the individual options specified in the YAML, and retain any remaining options included in the main `options` parameter of the service call.
+1. The `delay` parameter  add a delay duration (in milliseconds) __before__ the TTS audio message.
+
+Example usage:
 
 ```
 service: chime_tts.say
@@ -145,19 +152,27 @@ data:
   cache: false
   language: en
   message:
+    # Overrides the cache parameter to trye
     - type: tts
       message: May I please have your attention?
       cache: true
+    # Adds a 3 second delay before the TTS message and overrides the domain accent to the UK
     - type: tts
+      delay: 3000
       message: It is officially time to move the washing to the dryer
       options:
         tld: co.uk
+    # Overrides the language to Spanish with the domain accent of Spain, and sets the speech rate to 115%
     - type: tts
       message: Vámonos!
       language: es
       options:
         tld: es
       tts_playback_speed: 115
+    # Overrides the TTS platform to Amazon Polly
+    - type: tts
+      message: Let's go!
+      tts_platform: amazon_polly
 ```
 
 ---
@@ -168,7 +183,7 @@ The chime segment allows you to insert chimes anywhere in your messages, and not
 
 The chime path values can either be those from the preset chime options list, or paths to your own custom files.
 
-The `chime` segment also supports a `delay` parameter to add a delay duration (in miliseconds) after the chime. This value overrides the main `delay` parameter.
+The `chime` segment also supports the [`delay`](#delay) parameter to add a delay duration (in milliseconds) __before__ the chime which overrides the main `delay` parameter.
 
 
 ```
