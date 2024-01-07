@@ -41,7 +41,7 @@ sequence:
     data:
       message: May I have your attention, please?
       tts_platform: google_translate
-      audio_conversion: "Alexa”
+      audio_conversion: Alexa
       language: en
       chime_path: toast
       tld: com.au
