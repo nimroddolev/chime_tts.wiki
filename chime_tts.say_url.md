@@ -21,7 +21,7 @@ Result:
 }
 ```
 
-## Parameters (see [`chime_tts.say`](../chime_tts.say))
+## Parameters (see [`chime_tts.say`](./chime_tts.say))
 The `chime_tts.say_url` service behaves exactly the same as the `chime_tts.say` service and accepts the same parameters with the exception of all audio playback parameters such (as media_player targets and other playback-related parameters) as there is no audio playback.
 
 Please refer to the [documentation for the `chime_tts.say` service](https://github.com/nimroddolev/chime_tts/wiki/chime_tts.say) to learn more about how the parameters are used.
