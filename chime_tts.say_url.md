@@ -21,18 +21,19 @@ Result:
 }
 ```
 
-The service behaves exactly the same as the `chime_tts.say` service and accepts the same parameters with the exception of all audio playback parameters such (as media_player targets and other playback-related parameters) as there is no audio playback.
+## Parameters (see [`chime_tts.say`](../chime_tts.say))
+The `chime_tts.say_url` service behaves exactly the same as the `chime_tts.say` service and accepts the same parameters with the exception of all audio playback parameters such (as media_player targets and other playback-related parameters) as there is no audio playback.
 
 Please refer to the [documentation for the `chime_tts.say` service](https://github.com/nimroddolev/chime_tts/wiki/chime_tts.say) to learn more about how the parameters are used.
 
 Use cases may include playing Chime TTS audio on media_players such as Alexa (see below).
 
 ## Alexa Speakers
-For MP3 playback on Alexa speakers, the MP3 file must be publicly available and match Alexa's MP3 format.
+For MP3 playback on Alexa speakers, you must use a publicy available MP3 file which also matches Alexa's MP3 format requirements.
 
-This can be done in a sequence:
-1. Call the `chime_tts.say_url` service with the `audio_conversion` parameter set to "Alexa" to generate a public MP3 converted to be suitable for Alexa playback
-2. Call the `notify.alexa_media` service to play the MP3:
+This can be done using Chime TTS in a sequence:
+1. Call the `chime_tts.say_url` service with the `audio_conversion` parameter set to "Alexa". This will result in a publicly accessible MP3, converted for Alexa playback.
+2. Call the `notify.alexa_media` service, passing the URL to your MP3:
 
 ```
 sequence:
