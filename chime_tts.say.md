@@ -8,7 +8,7 @@ The `chime_tts.say` service joins together audio files ("chimes") and TTS audio,
 
 - [TTS Audio with Chime](#tts-audio-with-chime)
   - [From the chime list UI](#1-from-the-chime-list-ui)
-  - [From a custom file path](#2-from-a-custom-file-path)
+  - [From a local file or an external URL](#2-from-a-local-file-or-an-external-url)
   - [Custom chime slots for the chime list UI](#3-custom-chime-slots-for-the-chime-list-ui)
 - [Parameters](#parameters)
   - [Standard Parameters](#standard-parameters)
@@ -18,7 +18,7 @@ The `chime_tts.say` service joins together audio files ("chimes") and TTS audio,
 ---
 
 ## TTS Audio with Chime
-You can add audio "chimes" before TTS audio ([`chime_path`](#chime_path)) after TTS audio ([`end_chime_path`](#end_chime_path)) and in between TTS audio ([`message` segments](#advanced-usage-segment-sequences)).
+You can add audio "chimes" before TTS audio (see [`chime_path`](#chime_path)) after TTS audio (see [`end_chime_path`](#end_chime_path)) as well as in between TTS audio (see [`message` segments](#advanced-usage-segment-sequences)).
 
 Chimes can be added via the UI in 3 ways:
 
@@ -30,22 +30,29 @@ Use the drop-down chime list in the UI to select a preset chime sound effect:
 
 or
 
-### 2. From a custom file path
-You can use your own custom audio files from your Home Assistant instance by including the full file path to the file:
+### 2. From a _**local file**_ or an _**external URL**_
+
+* #### Local File
+  You can specify a local file path to your own audio files from your Home Assistant instance, in the media folder or any other folder on your file system.
+
+* #### Audio File URL
+  You can also specify a URL to an audio file hosted online. Chime TTS will download the file and can save it to your chimes folder (if you enable the [`cache`](#cache) property).
 
 ![chime_path](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_path.png)
 
 or
 
 ### 3. Custom chime slots for the chime list UI
-You can set up to 5 custom chime slots which appear at the end of the drop-down list in the UI, allowing you to save your own custom chimes for easier use.
-Enter the full file paths to your custom audio files in the Chime TTS configuration page:
+You can set up to 5 custom chime slots which appear at the end of the drop-down list in the UI, allowing you to easily select your custom chimes when creating automations.
+To configure the custom chime slots, open the Chime TTS configuration page and enter the full file path to your local custom audio file, or the URL to an audio file hosted online.
+
+The configuration page is located at:
 
 `Settings` --> `Devices & services` --> `Chime TTS` --> `CONFIGURE`
 
-![config_custom_1](https://github.com/nimroddolev/chime_tts/assets/1849295/f1b9e5b6-3f4f-4ef4-a31d-d48d3e1fb4ee)
+![configuration](https://github.com/nimroddolev/chime_tts/assets/1849295/c0e186a2-5fc5-4b0c-9eb8-7089bcec6721)
 
-Once added, you can select your custom chimes from the chime list UI:
+Once added, you can use your custom chimes by selecting them from the chime list UI:
 
 ![custom](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/custom_1.gif)
 
