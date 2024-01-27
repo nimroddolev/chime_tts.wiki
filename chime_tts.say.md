@@ -73,7 +73,7 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
   - [`tts_platform`](#tts_platform)
   - [`chime_path`](#chime_path)
   - [`end_chime_path`](#end_chime_path)
-  - [`delay`](#delay)
+  - [`offset`](#offset)
   - [`final_delay`](#final_delay)
   - [`tts_playback_speed`](#tts_playback_speed)
   - [`volume_level`](#volume_level)
@@ -109,7 +109,7 @@ target:
 data:
   chime_path: chord
   end_chime_path: tada
-  delay: 0
+  offset: 0
   tts_platform: google_translate
   language: en
   message:
@@ -123,7 +123,7 @@ data:
       language: es
       options:
         tld: es
-      delay: 500
+      offset: 500
     - type: delay
       length: 1000
     - type: tts
@@ -138,13 +138,13 @@ data:
 
 #### `tts` Segment Type
 
-The tts segment type supports all the TTS-related parameters ([`options`](#options), [`tts_platform`](#tts_platform), [`tts_playback_speed`](#tts_playback_speed), [`language`](#language), [`cache`](#cache)) and [`delay`](#delay), which allow you to use different TTS providers, languages, voices and rates of speech for different TTS segments within the same message.
+The tts segment type supports the parameters: ([`options`](#options), [`tts_platform`](#tts_platform), [`tts_playback_speed`](#tts_playback_speed), [`language`](#language), [`cache`](#cache)), [`offset`](#offset), and [`audio_conversion`](#audio_conversion) which allow you to use different TTS providers, languages, voices, rates of speech and specific FFmpeg audio conversions on different TTS segments within the same message.
 
 You can split your TTS text into static & dynamic segments, and `cache` the static phrases to save latency time, and also reduce API calls to paid TTS service providers, saving money.
 
-Overriding Parameters:
-1. A TTS segment's `options` field will only override the individual options specified in the YAML, and retain any remaining options included in the main `options` parameter of the service call.
-1. The `delay` parameter  add a delay duration (in milliseconds) __before__ the TTS audio message.
+#### Overriding Parameters:
+When a parameter is defined in a TTS segment, it overrides the corresponding parameter in the main set of parameters, if defined.
+When including the `options` parameter in a TTS segment, the included parameters will overwrite the corresponding options in the main `options` parameter of the service call will be applied, if also included.
 
 Example usage:
 
@@ -159,13 +159,13 @@ data:
   cache: false
   language: en
   message:
-    # Overrides the cache parameter to trye
+    # Overrides the cache parameter to true
     - type: tts
       message: May I please have your attention?
       cache: true
     # Adds a 3 second delay before the TTS message and overrides the domain accent to the UK
     - type: tts
-      delay: 3000
+      offset: 3000
       message: It is officially time to move the washing to the dryer
       options:
         tld: co.uk
@@ -186,11 +186,9 @@ data:
 
 #### `chime` Segment Type
 
-The chime segment allows you to insert chimes anywhere in your messages, and not just at the start (via [`chime_path`](#chime_path)) or end (via [`end_chime_path`](#end_chime_path)).
+The chime segment allows you to insert chimes anywhere in your messages, (not just at the start via [`chime_path`](#chime_path)) or end via [`end_chime_path`](#end_chime_path)), and supports the [`offset`](#offset) and [`audio_conversion`](#audio_conversion) parameters.
 
-The chime path values can either be those from the preset chime options list, or paths to your own custom files.
-
-The `chime` segment also supports the [`delay`](#delay) parameter to add a delay duration (in milliseconds) __before__ the chime which overrides the main `delay` parameter.
+The chime path value can be set to a preset chime, a local path to your own custom files or a URL to a remote audio file.
 
 
 ```
@@ -200,7 +198,7 @@ target:
 data:
   chime_path: toast
   end_chime_path: tada
-  delay: 250
+  offset: 250
   tts_platform: google_translate
   cache: false
   language: en
@@ -209,10 +207,10 @@ data:
       message: And the winner is, drumroll please
     - type: chime
       path: drumroll
-      delay: 500
+      offset: 500
     - type: tts
       message: You!
-      delay: 0
+      offset: 0
     - type: chime
       path: /config/media/sounds/my_chimes/hooray.mp3
     - type: tts
@@ -275,13 +273,20 @@ data:
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
 
-#### `delay`
+#### `offset`
 
-| **Description:** | The delay (in milliseconds) to insert between the chime audio and the TTS audio |
-| ---------------- | ------------------------------------------------------------------------------- |
-| **Required:**    | No                                                                              |
-| **Example:**     | `200`                                                                           |
-| **Default:**     | `450`                                                                           |
+| **Description:** | Adds a delay between audio segments when value > 0, or overlays audio segments when value < 0. |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| **Required:**    | No                                                                                             |
+| **Example 1:**   | `1000` (Adds a 1 second delay between chimes & TTS audio)                                      |
+| **Example 2:**   | `-1000` (Moves the audio 1 second earlier, overlaying it with the previous chime/TTS audio)    |
+| **Default:**     | `450`                                                                                          |
+
+When using a value greater than 0, a delay is added between audio components:
+![delay](https://github.com/nimroddolev/chime_tts/assets/1849295/9cc5a8c9-695f-4e7c-a2a8-fa6a8d17cb8f)
+
+When using a negative value the audio components are overlaid:
+![overlay](https://github.com/nimroddolev/chime_tts/assets/1849295/3daaef9b-5284-4398-ba04-8055c1352935)
 
 #### `final_delay`
 
