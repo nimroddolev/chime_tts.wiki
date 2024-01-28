@@ -278,8 +278,8 @@ data:
 | **Description:** | Adds a delay between audio segments when value > 0, or overlays audio segments when value < 0. |
 | ---------------- | ---------------------------------------------------------------------------------------------- |
 | **Required:**    | No                                                                                             |
-| **Example 1:**   | `1000` (Adds a 1 second delay between chimes & TTS audio)                                      |
-| **Example 2:**   | `-1000` (Moves the audio 1 second earlier, overlaying it with the previous chime/TTS audio)    |
+| **Example 1:**   | `500` (Adds a 1 second delay between chimes & TTS audio)                                       |
+| **Example 2:**   | `-500` (Moves the audio 1 second earlier, overlaying it with the previous chime/TTS audio)     |
 | **Default:**     | `450`                                                                                          |
 
 When using a value greater than 0, a delay is added between audio components:
