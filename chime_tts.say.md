@@ -255,10 +255,9 @@ Chime TTS works __with__ [TTS Platform integrations](https://www.home-assistant.
 | **Required:**        | Yes                                          |
 | **Example:**         | `amazon_polly`                               |
 | **Default:**         | None                                         |
-| **Possible Values:** | `amazon_polly` (Amazon Polly)<br>`baidu` (Baidu)<br>`edge_tts` (Microsoft Edge TTS)<br>`google_cloud` (Google Cloud)<br>`google_translate` (Google Translate)<br>`openai_tts` (OpenAI TTS)<br>`watson_tts` (IBM Watson TTS)<br>`marytts` (MaryTTS)<br>`microsoft` (Microsoft Text-To-Speech)<br>`cloud` (Nabu Casa Cloud TTS)<br>`picotts` (Picto TTS)<br>`tts.piper` (Piper)<br>`voicerss` (VoiceRSS)<br>`yandextts` (Yandex TTS) |
+| **Possible Values<sup>*</sup>:** | `amazon_polly` (Amazon Polly)<br>`baidu` (Baidu)<br>`edge_tts` (Microsoft Edge TTS)<br>`google_cloud` (Google Cloud)<br>`google_translate` (Google Translate)<br>`openai_tts` (OpenAI TTS)<br>`watson_tts` (IBM Watson TTS)<br>`marytts` (MaryTTS)<br>`microsoft` (Microsoft Text-To-Speech)<br>`cloud` (Nabu Casa Cloud TTS)<br>`picotts` (Picto TTS)<br>`tts.piper` (Piper)<br>`voicerss` (VoiceRSS)<br>`yandextts` (Yandex TTS) |
 
-##### Custom TTS Platforms
-* If you wish to use a TTS platform not included in the list, simply set the custom TTS platform's service as the `tts_platform` parameter value.
+<sup>*</sup>If you wish to use a TTS platform not included in the list, simply set the custom TTS platform's service as the `tts_platform` parameter value.
 
 ---
 
