@@ -84,6 +84,8 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
   - [`announce`](#announce)
   - [`options`](#options)
 
+---
+
 #### `message`
 
 #### Basic Usage: Text
@@ -246,7 +248,7 @@ data:
 
 #### `tts_platform`
 
-**Note:** Chime TTS works __with__ [TTS Platform integrations](https://www.home-assistant.io/integrations/#text-to-speech), but you need to add them to your Home Assistant instance yourself beforehand.
+Chime TTS works __with__ [TTS Platform integrations](https://www.home-assistant.io/integrations/#text-to-speech), but you need to add them to your Home Assistant instance yourself beforehand.
 
 | **Description:**     | TTS platform to be used to create TTS audio. |
 | -------------------- | -------------------------------------------- |
@@ -254,6 +256,11 @@ data:
 | **Example:**         | `amazon_polly`                               |
 | **Default:**         | None                                         |
 | **Possible Values:** | `amazon_polly` (Amazon Polly)<br>`baidu` (Baidu)<br>`edge_tts` (Microsoft Edge TTS)<br>`google_cloud` (Google Cloud)<br>`google_translate` (Google Translate)<br>`openai_tts` (OpenAI TTS)<br>`watson_tts` (IBM Watson TTS)<br>`marytts` (MaryTTS)<br>`microsoft` (Microsoft Text-To-Speech)<br>`cloud` (Nabu Casa Cloud TTS)<br>`picotts` (Picto TTS)<br>`tts.piper` (Piper)<br>`voicerss` (VoiceRSS)<br>`yandextts` (Yandex TTS) |
+
+##### Custom TTS Platforms
+* If you wish to use a TTS platform not included in the list, simply set the custom TTS platform's service as the `tts_platform` parameter value.
+
+---
 
 #### `chime_path`
 
@@ -264,6 +271,8 @@ data:
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
 
+---
+
 #### `end_chime_path`
 
 | **Description:**     | The file path for the audio to insert **after** the TTS audio |
@@ -272,6 +281,8 @@ data:
 | **Example 1:**       | One of the Chime TTS presets:<br>`bells`<br>`bells_2`<br>`bright`<br>`chirp`<br>`choir`<br>`chord`<br>`classical`<br>`ding_dong`<br>`drumroll`<br>`dun_dun_dun`<br>`error`<br>`glockenspiel`<br>`hail`<br>`marimba`<br>`mario_coin`<br>`microphone_tap`<br>`tada`<br>`toast`<br>`twenty_four`<br>`sad_trombone`<br>`whistle` |
 | **Example 2:**       | Your own audio file from your local media library:<br>`/media/sounds/notification.mp3` |
 | **Default:**         | None                                                           |
+
+---
 
 #### `offset`
 
@@ -288,6 +299,8 @@ When using a value greater than 0, a delay is added between audio components:
 When using a negative value the audio components are overlaid:
 ![overlay](https://github.com/nimroddolev/chime_tts/assets/1849295/3daaef9b-5284-4398-ba04-8055c1352935)
 
+---
+
 #### `final_delay`
 
 | **Description:** | The delay (in milliseconds) to insert after the chimes and the TTS audio |
@@ -295,6 +308,8 @@ When using a negative value the audio components are overlaid:
 | **Required:**    | No                                                                            |
 | **Example:**     | `200`                                                                         |
 | **Default:**     | `0`                                                                           |
+
+---
 
 #### `tts_playback_speed`
 
@@ -304,6 +319,8 @@ When using a negative value the audio components are overlaid:
 | **Example:**     | `120`                                                          |
 | **Default:**     | `100`                                                          |
 
+---
+
 #### `volume_level`
 
 | **Description:** | The volume level (between 0.0 - 1.0) to play the audio.<br>The original volume is restored after playback. |
@@ -311,6 +328,8 @@ When using a negative value the audio components are overlaid:
 | **Required:**    | No                                                                                                         |
 | **Example:**     | `0.75`                                                                                                     |
 | **Default:**     | `1.0`                                                                                                      |
+
+---
 
 #### `join_players`
 
@@ -320,6 +339,8 @@ When using a negative value the audio components are overlaid:
 | **Example:**     | `true`                                                                                         |
 | **Default:**     | `false`                                                                                        |
 
+---
+
 #### `unjoin_players`
 
 | **Description:** | Unjoin the speakers after playback has completed. |
@@ -328,6 +349,8 @@ When using a negative value the audio components are overlaid:
 | **Example:**     | `true`                                            |
 | **Default:**     | `false`                                           |
 
+---
+
 #### `cache`
 
 | **Description:** | Save generated audio to the cache for reuse in future service calls. |
@@ -335,6 +358,8 @@ When using a negative value the audio components are overlaid:
 | **Required:**    | No                                                                   |
 | **Example:**     | `true`                                                               |
 | **Default:**     | `false`                                                              |
+
+---
 
 #### `audio_conversion`
 
@@ -345,6 +370,8 @@ When using a negative value the audio components are overlaid:
 | **Example 2:**   | Any FFmpeg arguments, eg:<br>`-y -ac 2 -codec:a libmp3lame -b:a 48k -ar 24000 -write_xing 0` |
 | **Default:**     | None                                                                        |
 
+---
+
 #### `announce`
 
 | **Description:** | Current media paused the announcement and then resumed (on supported devices) |
@@ -352,6 +379,8 @@ When using a negative value the audio components are overlaid:
 | **Required:**    | No                                                                            |
 | **Example:**     | `true`                                                                        |
 | **Default:**     | `false`                                                                       |
+
+---
 
 #### `options`
 
@@ -369,6 +398,8 @@ The following parameters can be used with select TTS platforms, as outlined belo
 - [`tld`](#tld)
 - [`gender`](#gender)
 
+---
+
 #### `language`
 
 | **Description:** | The language to use for the TTS audio. This parameter is only supported by [Google Translate](https://www.home-assistant.io/integrations/google_translate/) and<br>[Nabu Casa Cloud TTS](https://www.nabucasa.com/config/tts/). This parameter should also be used to set [IBM Watson TTS](https://www.home-assistant.io/integrations/watson_tts/)'s `voice` value. |
@@ -376,6 +407,8 @@ The following parameters can be used with select TTS platforms, as outlined belo
 | **Required:**    | No                                                                            |
 | **Example:**     | `en`                                                                          |
 | **Default:**     | None                                                                          |
+
+---
 
 #### `tld`
 
@@ -385,6 +418,8 @@ The following parameters can be used with select TTS platforms, as outlined belo
 | **Example:**         | `com.au`                                                                      |
 | **Default:**         | None                                                                          |
 | **Possible Values:** | `com`<br>`co.uk`<br>`com.au`<br>`ca`<br>`co.in`<br>`ie`<br>`co.za`<br>`fr`<br>`com.br`<br>`pt`<br>`es` |
+
+---
 
 #### `gender`
 
