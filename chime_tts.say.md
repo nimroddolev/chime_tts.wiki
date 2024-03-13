@@ -35,10 +35,13 @@ or
 * #### Local File
   You can specify a local file path to your own audio files from your Home Assistant instance, in the media folder or any other folder on your file system.
 
+  ![chime_path](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_path.png)
+
 * #### Audio File URL
   You can also specify a URL to an audio file hosted online. Chime TTS will download the file and can save it to your chimes folder (if you enable the [`cache`](#cache) property).
 
-![chime_path](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/chimes/chime_path.png)
+  ![external_chime_path](https://github.com/nimroddolev/chime_tts/assets/1849295/91adf68c-f77d-4c45-b341-93e392792e31)
+
 
 or
 
