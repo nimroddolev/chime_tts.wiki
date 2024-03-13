@@ -26,9 +26,7 @@ Chime TTS is a custom Home Assistant integration that eliminates the audio lag b
 
 ### The Problem:
 
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-dark.png">
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-light.png">
-<img alt="Latency is introduced between the notification chime and the TTS audio" src="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/no_chime_tts-dark.png">
+![no_chime_tts-dark](https://github.com/nimroddolev/chime_tts/assets/1849295/3398b7ce-5125-4c65-b880-8c8ea785a248)
 
 Home Assistant's Text-To-Speech (TTS) audio messages are a great way to provide real-time updates, but by the time you hear a message playing you've missed the start of the message! 🙈
 
@@ -36,9 +34,8 @@ Adding a notification chime before the TTS makes sense, but in practice this int
 
 ### The Solution:
 
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/wuth_chime_tts-dark.png">
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/with_chime_tts-light.png">
-<img alt="Chime TTS removes the latency between the notification chime and the TTS audio" src="https://raw.githubusercontent.com/nimroddolev/chime_tts/main/images/wiki/home/with_chime_tts-dark.png">
+![with_chime_tts-dark](https://github.com/nimroddolev/chime_tts/assets/1849295/54ec4f20-7eaf-4180-b159-4feb4afc334a)
+
 
 **Chime TTS** solves this issue by stitching these audio files together as _a single file_ locally on your Home Assistant device, and played to your speakers in a single event, eliminating any lag.
 
