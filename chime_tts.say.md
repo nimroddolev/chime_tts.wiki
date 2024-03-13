@@ -105,7 +105,8 @@ The `chime_tts.say` service has [standard parameters](#standard-parameters) used
 
 The `message` parameter can also define a YAML sequence built from 3 different "segment" types: [`tts`](#tts-segment-type), [`chime`](#chime-segment-type) and [`delay`](#delay-segment-type). These segments can be used together to create any combination, for example:
 
-![message_segments](https://github.com/nimroddolev/chime_tts/assets/1849295/d51b8de0-1469-442b-ac09-514f3c249b10)
+![advanced_message_segments](https://github.com/nimroddolev/chime_tts/assets/1849295/574a0f4e-12e4-44ab-ae69-b8e3b46f5ce9)
+
 
 ```
 service: chime_tts.say
