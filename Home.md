@@ -1,3 +1,8 @@
+
+# [This page has been replaced. Click here for the latest version](https://nimroddolev.github.io/chime_tts/)
+
+
+
 # Chime TTS Wiki
 
 ![Chime TTS](https://raw.githubusercontent.com/nimroddolev/chime_tts/main/icon.png)
