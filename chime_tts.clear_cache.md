@@ -1,3 +1,5 @@
+# [‼️ This page has been replaced. Click here for the current version](https://nimroddolev.github.io/chime_tts/docs/documentation/clear-cache-service)
+
 # `chime_tts.clear_cache` Service
 
 The `chime_tts.clear_cache` service can be used to remove cached audio files from the [chime_tts.say](https://nimroddolev.github.io/chime_tts/docs/documentation/say-service/) and [chime_tts.say_url](https://nimroddolev.github.io/chime_tts/docs/documentation/say_url-service) services as well as Home Assistant's TTS cache.
