@@ -1,3 +1,5 @@
+# [‼️ This page has been replaced. Click here for the current version](https://nimroddolev.github.io/chime_tts/docs/quick-start/installing-chime-tts)
+
 # Installing Chime TTS
 
 ## 1. Installation
