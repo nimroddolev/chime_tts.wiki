@@ -18,12 +18,12 @@ Chime TTS is a custom Home Assistant integration that eliminates the audio lag b
 
 ---
 
-- [What is Chime TTS?](#what-is-chime-tts)
-- [Features](#features)
-- [Quick Start](#quick-start)
-- [How Do I Use It?](#how-do-i-use-it)
-- [Configuration](#configuration)
-- [Support and Discussion](#support-and-discussion)
+- [What is Chime TTS?](https://nimroddolev.github.io/chime_tts/docs/getting-started#what-is-chime-tts)
+- [Features](https://nimroddolev.github.io/chime_tts/docs/getting-started#features)
+- [Quick Start](https://nimroddolev.github.io/chime_tts/docs/getting-started#quick-start)
+- [How Do I Use It?](https://nimroddolev.github.io/chime_tts/docs/getting-started#how-do-i-use-it)
+- [Configuration](https://nimroddolev.github.io/chime_tts/docs/quick-start/configuration)
+- [Support and Discussion](https://nimroddolev.github.io/chime_tts/docs/getting-started#support-and-discussion)
 
 ---
 
